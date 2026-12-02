@@ -5,10 +5,10 @@
 | Sample app builds, FieldCapture code compiles | verified (gradle) |
 | Voice parser, quality gate, queue unit tests | pass (JVM) |
 | Backend API (note, idempotency, id validation, low-quality cap) | pass (pytest, vision call stubbed) |
-| Claude vision extraction | NOT run yet (needs API key + frames) |
-| Mock Device Kit feed -> grabFrame -> quality -> queue -> upload | NOT run on a phone yet |
+| Vision extraction (Gemini) | verified on synthetic plates + 8 real phone frames; NOT on a real nameplate set |
+| Mock Device Kit feed -> grabFrame -> quality -> queue -> upload -> job record | verified on emulator AND on a real phone (nameplate, damage, note) |
 | Session disconnect/reconnect watchdog | NOT run on a phone yet |
-| Speech (phone mic) | NOT run yet |
+| Speech (phone mic) | real phone only (1 misheard word seen); emulator uses typed commands |
 | Eval (40+ frames) / threshold tuning | blocked on footage + labels |
 
 ## Emulator experiment (2026-12-02)
@@ -29,3 +29,17 @@
 - BUG FOUND (stale server, not code): job showed "Appliance None None documented" (cost 95) for an unreadable plate. The linemap skip rule was already fixed, but uvicorn had been started before that edit and has no `--reload`. After restart an unreadable plate yields no line item. Restart the backend after any backend edit.
 - NOT verifiable with the mock: toggling Power off in the Mock Device Kit sheet did not change the session state (app still STARTED/streaming 20 s later, no "Glasses lost" prompt), so the reconnect watchdog is still UNTESTED. The mock has no way to simulate a drop; needs real glasses, or a unit test with a faked camera state.
 - Emulator `adb input tap` works (unlike the OnePlus).
+
+## Full e2e on the emulator (2026-12-03, continued)
+Setup: HEVC test video (4 x 20 s: sharp plate, blurred plate, damage, dark plate; built from `data/synthetic` with ffmpeg libx265, 720x1280) pushed to the emulator and chosen as Mock Device Kit "Video file". Verified:
+- HEVC mp4 -> mock glasses stream -> app preview. Works (this also validates `tools/to_hevc.ps1`-style encoding).
+- Nameplate: gate passed, all 4 fields read at confidence 1.0, `APPL-INSPECT-EA` priced 95.00, needs_review false.
+- Damage: spoken room/surface 1.0; synthetic stain (no texture) correctly flagged blurry twice, then saved low-quality; `damage_type` 0.5 (capped), size 0.2; items `DRY-RR-SF` + `PAINT-SF`, both needs_review true.
+- Offline queue: backend killed -> note saved, queue 1, visible upload error; backend restarted -> queue drained by itself in <15 s, nothing lost.
+- PAUSE: SDK session PAUSED, stream stops; notes still saved and uploaded while paused; RESUME restores the stream. END WALK: session stopped, mic off, queue 0.
+Findings worth the memo:
+- Mock `capturePhoto()` returns the separately chosen "Select image" photo, NOT a frame of the video feed. With no image set, `grabFrame` returned an all-black frame (blur 0, bright 0) and the gate said "Too dark" while the preview showed a bright plate. So the gate was right about the pixels it got; the test setup was wrong. For video-source tests set both the video and the capture image.
+- Mock sheet quirks: state resets on app restart (re-enable, re-pair); the Unfolded toggle logs "Folding"; toggles can show stale state until the sheet is reopened.
+- Kotlin and Python gate scores differ on the same image (blur 3885 vs 2439 on a synthetic plate; p95 192 vs 194) because the downscale filters differ. Both sides pass/fail the same way here, but the thresholds are not interchangeable: tune on one and port with a margin. Parity on real frames still unmeasured.
+- Backend has no `--reload`: after editing backend code a stale server kept an old bug alive for hours. Restart it.
+STILL NOT VERIFIED: reconnect watchdog (mock cannot drop the link), real glasses mic, real-frame eval (needs the user's own labelled photos).
