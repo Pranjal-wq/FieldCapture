@@ -36,7 +36,7 @@ async def capture(job_id: str = Form(...), capture_id: str = Form(...), kind: st
     else:
         raw = await image.read()
         q = quality.assess(Image.open(io.BytesIO(raw)))
-        cap["quality"].update({k: q[k] for k in ("blur", "luma", "framing")})
+        cap["quality"].update({k: q[k] for k in ("blur", "luma", "highlight", "framing")})
         res = ex.extract(kind, raw, {"room": room or "unknown", "surface": surface or "unknown"})
         cap["fields"] = res["fields"]; cap["usage"] = res["usage"]
         if not q["ok"]:  # shaky frame => don't let confidence stay high

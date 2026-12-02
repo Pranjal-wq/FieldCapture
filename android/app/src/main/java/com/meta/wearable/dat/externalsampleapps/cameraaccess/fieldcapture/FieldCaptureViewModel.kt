@@ -170,14 +170,16 @@ class FieldCaptureViewModel(app: Application, private val camera: CameraViewMode
     val best = grabBest() ?: run { say("No camera. Try again."); return }
     val (bmp, q) = best
     val tries = retakes[key] ?: 0
+    val scores = "blur ${q.blur.toInt()}  bright ${q.highlight.toInt()}"
     if (!q.ok && tries < MAX_RETAKE_PROMPTS) {
       retakes[key] = tries + 1
-      say(q.prompt() ?: "Retake")
+      say(q.prompt() ?: "Retake", "$scores. ${q.prompt() ?: "Retake"}")
       return
     }
     retakes.remove(key)
     enqueue(kind, room, surface, null, jpeg(bmp), tries, q)
-    say(if (q.ok) "${kind.replaceFirstChar { it.uppercase() }} saved" else "Saved, low quality. Check it later.")
+    val spoken = if (q.ok) "${kind.replaceFirstChar { it.uppercase() }} saved" else "Saved, low quality. Check it later."
+    say(spoken, "$spoken. $scores")
   }
 
   /** Several quick frames; return the best by (passes gate, then sharpness). Covers a moving camera. */
@@ -242,7 +244,10 @@ class FieldCaptureViewModel(app: Application, private val camera: CameraViewMode
     }
   }
 
-  private fun say(msg: String) { speaker.say(msg); _ui.update { it.copy(message = msg) } }
+  private fun say(spoken: String, onScreen: String = spoken) {
+    speaker.say(spoken)
+    _ui.update { it.copy(message = onScreen) }
+  }
 
   override fun onCleared() { speech.stop(); speaker.close(); super.onCleared() }
 

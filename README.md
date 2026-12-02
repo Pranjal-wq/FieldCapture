@@ -51,8 +51,7 @@ JSON job record with evidence, per-field confidence and draft line items.
 ## Known limits (so far)
 
 - Android `SpeechRecognizer` plays a start beep each cycle and offline recognition needs the language pack downloaded.
-- Quality thresholds are defaults until tuned on the real frame set (`eval/tune_quality.py`); Kotlin and Python resize differently, so
-  scores differ slightly.
+- Quality thresholds are measured on the first 8 real frames, not the 40-frame set yet (`eval/tune_quality.py` still replaces them once that set exists). Blur must be at least 120 and the 95th-percentile brightness at least 170. Mean brightness is a poor darkness check because the phone auto-exposes. Kotlin and Python resize differently, so scores differ slightly.
 - Not yet verified on a phone: Mock Device Kit feed, session reconnect, speech. See STATUS.md.
 
 ## Tools used

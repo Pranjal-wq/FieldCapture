@@ -31,6 +31,9 @@ class FieldCaptureTest {
     assertTrue(QualityGate.assess(IntArray(w * h) { rnd.nextInt(256) }, w, h).ok)
     assertContains(QualityGate.assess(IntArray(w * h) { 128 }, w, h).reasons, "blurry")
     assertEquals("too_dark", QualityGate.assess(IntArray(w * h) { rnd.nextInt(20) }, w, h).reasons.first())
+    // phone auto-exposure keeps the mean near 90, but nothing in the frame is actually bright
+    val dim = java.util.Random(2)
+    assertEquals("too_dark", QualityGate.assess(IntArray(w * h) { 80 + dim.nextInt(30) }, w, h).reasons.first())
   }
 
   @Test

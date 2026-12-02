@@ -14,6 +14,9 @@ def test_sharp_ok_blur_and_dark_caught():
     assert "blurry" in quality.assess(sharp.filter(ImageFilter.GaussianBlur(8)))["reasons"]
     dark = Image.fromarray((np.asarray(sharp) * 0.1).astype("uint8"))
     assert "too_dark" in quality.assess(dark)["reasons"]
+    # mean stays mid-grey (auto-exposure) but the brightest pixels are still dim
+    dim = Image.fromarray(np.random.default_rng(1).integers(70, 110, (400, 300, 3), dtype=np.uint8))
+    assert "too_dark" in quality.assess(dim)["reasons"]
 
 
 def test_linemap_wall_stain_and_no_size():

@@ -3,7 +3,10 @@ Thresholds are tuned on data/raw via eval/tune_quality.py, not guessed."""
 import numpy as np
 from PIL import Image
 
-THRESH = {"blur": 60.0, "luma_min": 45.0, "luma_max": 235.0, "framing": 0.12}  # defaults; replaced by eval/thresholds.json if present
+# Same cutoffs as QualityGate.kt, measured on the 8 real walk frames from 2026-12-02.
+# Readable plates: blur 164-675, p95 luma 193-219. Unreadable: blur 47 and 83, p95 luma ~156.
+# Mean luma stayed >= 80 under phone auto-exposure, so darkness is the 95th percentile, not the mean.
+THRESH = {"blur": 120.0, "luma_min": 45.0, "luma_max": 235.0, "highlight_min": 170.0, "framing": 0.12}
 
 
 def _gray(img: Image.Image, side: int = 320) -> np.ndarray:
@@ -32,12 +35,15 @@ def assess(img: Image.Image, thresh: dict = None) -> dict:
     t = thresh or THRESH
     g = _gray(img)
     b, l, f = blur_score(g), float(g.mean()), framing_score(g)
+    p95 = float(np.percentile(g, 95))
     reasons = []
     if b < t["blur"]: reasons.append("blurry")
-    if l < t["luma_min"]: reasons.append("too_dark")
+    if l < t["luma_min"] or p95 < t.get("highlight_min", 170.0): reasons.append("too_dark")
     if l > t["luma_max"]: reasons.append("too_bright")
     if f < t["framing"]: reasons.append("bad_framing")
-    return {"blur": b, "luma": l, "framing": f, "ok": not reasons, "reasons": reasons}
+    if "too_dark" in reasons:  # a dark frame always looks blurry; the fix is light, not stillness
+        reasons.sort(key=lambda r: 0 if r == "too_dark" else 1)
+    return {"blur": b, "luma": l, "highlight": p95, "framing": f, "ok": not reasons, "reasons": reasons}
 
 
 import json as _j, pathlib as _p
