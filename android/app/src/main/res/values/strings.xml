@@ -116,4 +116,7 @@
     <string name="camera_permission_alert_title" description="Camera permission alert title">Camera access required</string>
     <string name="camera_permission_alert_message" description="Camera permission alert message">Camera access was denied. Enable it in Settings to use the camera source.</string>
     <string name="camera_permission_open_settings" description="Camera permission open settings button">Open Settings</string>
+    <!-- Developer Mode ids. A string resource, because a literal "0" in the manifest is read as an Int and the SDK then sees no metadata. -->
+    <string name="mwdat_application_id" translatable="false">0</string>
+    <string name="mwdat_client_token" translatable="false">0</string>
 </resources>

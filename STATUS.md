@@ -10,3 +10,7 @@
 | Session disconnect/reconnect watchdog | NOT run on a phone yet |
 | Speech (phone mic) | NOT run yet |
 | Eval (40+ frames) / threshold tuning | blocked on footage + labels |
+
+## Emulator experiment (2026-12-02)
+- App installs and launches on Android 37 emulator; Bluetooth permission prompt shows; after that the window rendered black (GPU/emulator issue, not diagnosed).
+- SDK logs `Failed to read metadata from manifest: APPLICATION_ID/CLIENT_TOKEN` with value 0 (literal and @string). Unknown if benign in Developer Mode; re-check on a real phone.
