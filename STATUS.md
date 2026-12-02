@@ -14,3 +14,6 @@
 ## Emulator experiment (2026-12-02)
 - App installs and launches on Android 37 emulator; Bluetooth permission prompt shows; after that the window rendered black (GPU/emulator issue, not diagnosed).
 - SDK logs `Failed to read metadata from manifest: APPLICATION_ID/CLIENT_TOKEN` with value 0 (literal and @string). Unknown if benign in Developer Mode; re-check on a real phone.
+
+## Phone check (2026-12-02)
+- vivo 1723 (V9), Android 9 / API 28: NOT usable. Build with minSdk 28 fails: `mwdat-camera:1.1.0` declares minSdk 29. (The sample app uses 31; the SDK itself needs only 29 = Android 10.) Need Android 10+ (12+ for the unmodified sample).
