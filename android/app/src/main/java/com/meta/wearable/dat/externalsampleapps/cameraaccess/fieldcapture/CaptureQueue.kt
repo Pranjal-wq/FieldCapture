@@ -30,6 +30,13 @@ class CaptureQueue(private val dir: File) {
     File(dir, "$id.jpg").delete()
   }
 
+  /** Server rejected this item for good (4xx). Park it so it cannot block the queue, but never delete evidence. */
+  fun quarantine(id: String) {
+    val dead = File(dir, "dead").apply { mkdirs() }
+    File(dir, "$id.json").renameTo(File(dead, "$id.json"))
+    File(dir, "$id.jpg").renameTo(File(dead, "$id.jpg"))
+  }
+
   /** Oldest first; stops at first failure (offline) to keep order. Server is idempotent on capture_id. */
   fun flush(send: (id: String, meta: String, jpeg: ByteArray?) -> Boolean): Int {
     var sent = 0

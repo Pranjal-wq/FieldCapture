@@ -593,6 +593,21 @@ class CameraViewModel(
 
   // MARK: - Recording
 
+  /** FieldCapture: one still frame from the live stream, no preview sheet. Null if not streaming or capture failed. */
+  suspend fun grabFrame(): Bitmap? {
+    if (!_uiState.value.isStreaming) return null
+    var out: Bitmap? = null
+    stream?.capturePhoto()
+        ?.onSuccess { photo -> out = withContext(Dispatchers.Default) { decodePhoto(photo) } }
+        ?.onFailure { error, _ -> Log.e(TAG, "grabFrame failed: ${error.description}") }
+    return out
+  }
+
+  /** SDK pause/resume: keeps the session, the glasses stop streaming (battery/thermal). */
+  fun pauseSession() { session?.pause() }
+
+  fun resumeSession() { session?.resume() }
+
   fun toggleRecording(requestRecordAudioPermission: suspend () -> Boolean) {
     if (_uiState.value.isRecording) {
       viewModelScope.launch { stopVideoRecording() }

@@ -22,6 +22,11 @@
 
 package com.meta.wearable.dat.externalsampleapps.cameraaccess.ui
 
+import androidx.activity.ComponentActivity
+import androidx.activity.compose.LocalActivity
+import androidx.lifecycle.viewmodel.compose.viewModel
+import com.meta.wearable.dat.externalsampleapps.cameraaccess.camera.CameraViewModel
+import com.meta.wearable.dat.externalsampleapps.cameraaccess.fieldcapture.FieldCaptureViewModel
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -83,11 +88,16 @@ fun CameraAccessScaffold(
   Surface(modifier = modifier.fillMaxSize(), color = MaterialTheme.colorScheme.background) {
     Box(modifier = Modifier.fillMaxSize()) {
       if (uiState.isRegistered) {
+        val app = (LocalActivity.current as ComponentActivity).application
+        val cameraVm: CameraViewModel = viewModel(factory = CameraViewModel.Factory(app, viewModel))
+        val fieldVm: FieldCaptureViewModel = viewModel(factory = FieldCaptureViewModel.Factory(app, cameraVm))
         CameraScreen(
             wearablesViewModel = viewModel,
             onRequestWearablesPermission = onRequestWearablesPermission,
             onRequestRecordAudioPermission = onRequestRecordAudioPermission,
+            cameraViewModel = cameraVm,
         )
+        FieldCapturePanel(fieldVm, onRequestRecordAudioPermission, Modifier.align(Alignment.TopCenter).padding(8.dp))
       } else {
         HomeScreen(
             viewModel = viewModel,
