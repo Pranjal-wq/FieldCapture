@@ -17,3 +17,4 @@
 
 ## Phone check (2026-12-02)
 - vivo 1723 (V9), Android 9 / API 28: NOT usable. Build with minSdk 28 fails: `mwdat-camera:1.1.0` declares minSdk 29. (The sample app uses 31; the SDK itself needs only 29 = Android 10.) Need Android 10+ (12+ for the unmodified sample).
+- FIXED on first real-phone run (OnePlus CPH2619, Android 16): app crashed when Mock Device Kit was enabled, because the offline-queue NetworkCallback needs ACCESS_NETWORK_STATE (missing from manifest). Not reproducible on the emulator, which never reached that path.
