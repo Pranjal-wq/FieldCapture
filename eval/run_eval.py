@@ -2,7 +2,9 @@
 import csv, json, re, sys, collections, time
 from backend import extract as ex
 
-PRICE = {"in": 3.0 / 1e6, "out": 15.0 / 1e6}  # $/token for FC_MODEL; edit if you change model
+import os
+# $ per 1M tokens. Free tier = 0; set FC_PRICE_IN/FC_PRICE_OUT to the PAID list price to report the real cost per job.
+PRICE = {"in": float(os.environ.get("FC_PRICE_IN", 0)) / 1e6, "out": float(os.environ.get("FC_PRICE_OUT", 0)) / 1e6}
 FIELDS = {"nameplate": ["make", "model", "serial", "manufacture_date"], "damage": ["surface", "damage_type", "size_sqft"]}
 norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s or "").lower())
 

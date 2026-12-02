@@ -31,7 +31,7 @@ JSON job record with evidence, per-field confidence and draft line items.
 2. JDK 21 + Gradle 8.14.1 (Android Studio's bundled JDK 25 is too new for this Gradle). Unzip both to one folder and set
    `FC_TOOLS` to it (default `C:\Users\pipes\gradle-dl`), e.g. `jdk-21.x` and `gradle-8.14.1` inside.
 3. Backend: `pip install -r backend/requirements.txt`, copy `.env.example` to `.env`, set `ANTHROPIC_API_KEY`, then
-   `uvicorn backend.app:app --host 0.0.0.0 --port 8000` (load `.env` first, e.g. `$env:ANTHROPIC_API_KEY=...`).
+   `uvicorn backend.app:app --host 0.0.0.0 --port 8000` (default provider: Gemini free tier; `FC_PROVIDER=anthropic` for Claude).
 4. App: `.\build-android.ps1 installDebug`, then `adb reverse tcp:8000 tcp:8000` so the phone reaches the laptop backend.
 5. Tests: `python -m pytest tests` and `.\build-android.ps1 testDebugUnitTest`.
 

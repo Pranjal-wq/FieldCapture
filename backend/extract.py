@@ -2,7 +2,8 @@
 import base64, io, json, os, re
 from PIL import Image
 
-MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5")
+PROVIDER = os.environ.get("FC_PROVIDER", "gemini")  # gemini (free tier) | anthropic
+MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5" if PROVIDER == "anthropic" else "gemini-2.5-flash")  # run eval/list_models.py to see what your key can use
 
 PROMPTS = {
  "nameplate": ('Read this appliance nameplate/label. Return ONLY JSON: {"make":{"value":str|null,"confidence":0-1},'
@@ -30,15 +31,23 @@ def parse_json(text: str) -> dict:
 
 
 def extract(kind: str, image, ctx: dict, client=None) -> dict:
+    prompt = PROMPTS[kind].format(**ctx) if kind == "damage" else PROMPTS[kind]
+    if PROVIDER == "gemini":
+        from google import genai
+        from google.genai import types
+        client = client or genai.Client()  # reads GEMINI_API_KEY / GOOGLE_API_KEY
+        r = client.models.generate_content(model=MODEL, contents=[
+            types.Part.from_bytes(data=base64.b64decode(_jpeg_b64(image)), mime_type="image/jpeg"), prompt],
+            config=types.GenerateContentConfig(response_mime_type="application/json", temperature=0))
+        u = r.usage_metadata
+        return {"fields": parse_json(r.text or ""), "usage": {"in": u.prompt_token_count or 0, "out": u.candidates_token_count or 0}}
     if client is None:
         import anthropic; client = anthropic.Anthropic()
-    prompt = PROMPTS[kind].format(**ctx) if kind == "damage" else PROMPTS[kind]
     r = client.messages.create(model=MODEL, max_tokens=400, messages=[{"role": "user", "content": [
         {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _jpeg_b64(image)}},
         {"type": "text", "text": prompt}]}])
-    data = parse_json(r.content[0].text)
     u = r.usage
-    return {"fields": data, "usage": {"in": u.input_tokens, "out": u.output_tokens}}
+    return {"fields": parse_json(r.content[0].text), "usage": {"in": u.input_tokens, "out": u.output_tokens}}
 
 
 def note_fields(text: str) -> dict:
