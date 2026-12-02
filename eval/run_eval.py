@@ -1,0 +1,39 @@
+"""Run extraction over labelled frames; report per-field accuracy, calibration, cost, 5 worst failures."""
+import csv, json, re, sys, collections, time
+from backend import extract as ex
+
+PRICE = {"in": 3.0 / 1e6, "out": 15.0 / 1e6}  # $/token for FC_MODEL; edit if you change model
+FIELDS = {"nameplate": ["make", "model", "serial", "manufacture_date"], "damage": ["surface", "damage_type", "size_sqft"]}
+norm = lambda s: re.sub(r"[^a-z0-9]", "", str(s or "").lower())
+
+
+def correct(field, pred, truth):
+    if field == "size_sqft":
+        try: return abs(float(pred) - float(truth)) <= 0.3 * float(truth)
+        except (TypeError, ValueError): return False
+    return norm(pred) == norm(truth) and norm(truth) != ""
+
+
+rows = [r for r in csv.DictReader(open("data/labels/labels.csv"))]
+res, cost, lat = [], 0.0, []
+for r in rows:
+    t0 = time.time()
+    out = ex.extract(r["kind"], f"data/raw/{r['file']}", {"room": r.get("room") or "unknown", "surface": "unknown"})
+    lat.append(time.time() - t0); cost += out["usage"]["in"] * PRICE["in"] + out["usage"]["out"] * PRICE["out"]
+    for f in FIELDS[r["kind"]]:
+        if not r[f]: continue  # no ground truth for this field
+        p = out["fields"].get(f, {})
+        res.append({"file": r["file"], "field": f, "lighting": r["lighting"], "pred": p.get("value"), "truth": r[f],
+                    "conf": p.get("confidence", 0), "ok": correct(f, p.get("value"), r[f])})
+json.dump(res, open("eval/results.json", "w"), indent=1)
+
+by = collections.defaultdict(list)
+for x in res: by[(x["field"], "all")].append(x); by[(x["field"], x["lighting"])].append(x)
+print("field,lighting,n,accuracy,mean_conf_when_right,mean_conf_when_wrong")
+for (f, l), xs in sorted(by.items()):
+    ok = [x["conf"] for x in xs if x["ok"]]; bad = [x["conf"] for x in xs if not x["ok"]]
+    m = lambda a: round(sum(a) / len(a), 2) if a else "-"
+    print(f"{f},{l},{len(xs)},{sum(x['ok'] for x in xs)/len(xs):.2f},{m(ok)},{m(bad)}")
+print(f"\nfiles={len(rows)} cost=${cost:.3f} (${cost/max(len(rows),1):.4f}/frame) p50 latency={sorted(lat)[len(lat)//2]:.1f}s")
+print("\nFive worst failures (wrong with highest confidence):")
+for x in sorted([x for x in res if not x["ok"]], key=lambda x: -x["conf"])[:5]: print(x)

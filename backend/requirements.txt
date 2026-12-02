@@ -1,0 +1,7 @@
+fastapi
+uvicorn
+anthropic
+pillow
+numpy
+python-multipart
+pytest

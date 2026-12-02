@@ -1,0 +1,15 @@
+[
+ {"code":"DRY-RR-SF","desc":"Remove and replace drywall","unit":"sqft","unit_price":3.75},
+ {"code":"DRY-PATCH-SF","desc":"Patch and texture drywall (minor)","unit":"sqft","unit_price":2.10},
+ {"code":"PAINT-SF","desc":"Prime and paint surface","unit":"sqft","unit_price":1.25},
+ {"code":"CEIL-RR-SF","desc":"Remove and replace ceiling drywall","unit":"sqft","unit_price":4.40},
+ {"code":"INSUL-RR-SF","desc":"Remove and replace wet insulation","unit":"sqft","unit_price":1.90},
+ {"code":"SUBFLR-RR-SF","desc":"Remove and replace subfloor","unit":"sqft","unit_price":5.50},
+ {"code":"FLR-RR-SF","desc":"Remove and replace finish flooring","unit":"sqft","unit_price":6.80},
+ {"code":"BASE-RR-LF","desc":"Remove and replace baseboard","unit":"linear ft","unit_price":3.20},
+ {"code":"CAB-RR-LF","desc":"Remove and replace base cabinet","unit":"linear ft","unit_price":185.00},
+ {"code":"MOLD-TREAT-SF","desc":"Mold treatment / antimicrobial","unit":"sqft","unit_price":1.60},
+ {"code":"DEHU-DAY","desc":"Dehumidifier, per day","unit":"day","unit_price":75.00},
+ {"code":"AIRMOVER-DAY","desc":"Air mover, per day","unit":"day","unit_price":30.00},
+ {"code":"APPL-INSPECT-EA","desc":"Appliance inspection / evaluate for replacement","unit":"each","unit_price":95.00}
+]

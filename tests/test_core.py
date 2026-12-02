@@ -1,0 +1,30 @@
+import numpy as np
+from PIL import Image, ImageFilter
+from backend import quality
+from backend.linemap import map_capture
+from backend.extract import note_fields, parse_json
+
+
+def _noise(seed=0): return Image.fromarray(np.random.default_rng(seed).integers(0, 255, (400, 300, 3), dtype=np.uint8))
+
+
+def test_sharp_ok_blur_and_dark_caught():
+    sharp = _noise()
+    assert quality.assess(sharp)["ok"]
+    assert "blurry" in quality.assess(sharp.filter(ImageFilter.GaussianBlur(8)))["reasons"]
+    dark = Image.fromarray((np.asarray(sharp) * 0.1).astype("uint8"))
+    assert "too_dark" in quality.assess(dark)["reasons"]
+
+
+def test_linemap_wall_stain_and_no_size():
+    f = lambda **k: {n: {"value": v, "confidence": .9} for n, v in k.items()}
+    cap = {"capture_id": "c1", "kind": "damage", "fields": f(room="kitchen", surface="wall", damage_type="water stain", size_sqft=10)}
+    codes = [i["code"] for i in map_capture(cap)]
+    assert codes == ["DRY-RR-SF", "PAINT-SF"]
+    cap["fields"]["size_sqft"]["value"] = None
+    assert map_capture(cap) == []
+
+
+def test_note_and_json():
+    assert "soft_material" in note_fields("subfloor soft by the cabinet")["tags"]["value"]
+    assert parse_json('x ```{"a":1}``` y') == {"a": 1}

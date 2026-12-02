@@ -1,0 +1,54 @@
+"""Vision extraction. One call per capture; returns {field: {value, confidence}}."""
+import base64, io, json, os, re
+from PIL import Image
+
+MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5")
+
+PROMPTS = {
+ "nameplate": ('Read this appliance nameplate/label. Return ONLY JSON: {"make":{"value":str|null,"confidence":0-1},'
+   '"model":{...},"serial":{...},"manufacture_date":{"value":"YYYY-MM" or "YYYY" or null,"confidence":0-1}}. '
+   'Use null with confidence 0 for anything you cannot read. Never guess characters; if unsure lower confidence. '
+   'Confidence = your probability the value is exactly right.'),
+ "damage": ('Inspect this photo of possible water damage. Context from the tech: room="{room}", surface="{surface}". '
+   'Return ONLY JSON: {{"room":{{"value":str,"confidence":0-1}},"surface":{{"value":"wall|ceiling|floor|cabinet|other","confidence":0-1}},'
+   '"damage_type":{{"value":"water stain|sagging|mold|peeling paint|swelling|soft|crack|none","confidence":0-1}},'
+   '"size_sqft":{{"value":number|null,"confidence":0-1}}}}. size_sqft is a rough visual estimate of the damaged area; '
+   'there is no depth sensor so give low confidence (<=0.5) unless a size reference is visible. Confidence = probability correct.'),
+}
+
+
+def _jpeg_b64(path_or_bytes, maxside=1024) -> str:
+    img = Image.open(io.BytesIO(path_or_bytes) if isinstance(path_or_bytes, bytes) else path_or_bytes).convert("RGB")
+    img.thumbnail((maxside, maxside))
+    buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
+    return base64.b64encode(buf.getvalue()).decode()
+
+
+def parse_json(text: str) -> dict:
+    m = re.search(r"\{.*\}", text, re.S)
+    return json.loads(m.group(0)) if m else {}
+
+
+def extract(kind: str, image, ctx: dict, client=None) -> dict:
+    if client is None:
+        import anthropic; client = anthropic.Anthropic()
+    prompt = PROMPTS[kind].format(**ctx) if kind == "damage" else PROMPTS[kind]
+    r = client.messages.create(model=MODEL, max_tokens=400, messages=[{"role": "user", "content": [
+        {"type": "image", "source": {"type": "base64", "media_type": "image/jpeg", "data": _jpeg_b64(image)}},
+        {"type": "text", "text": prompt}]}])
+    data = parse_json(r.content[0].text)
+    u = r.usage
+    return {"fields": data, "usage": {"in": u.input_tokens, "out": u.output_tokens}}
+
+
+def note_fields(text: str) -> dict:
+    """Notes are parsed without an LLM: cheap, offline-capable, deterministic."""
+    t = text.strip()
+    f = {"text": {"value": t, "confidence": 1.0}}
+    low = t.lower()
+    for kw, tag in (("soft", "soft_material"), ("wet", "moisture"), ("mold", "mold"), ("smell", "odor"), ("leak", "active_leak"), ("crack", "crack")):
+        if kw in low:
+            f.setdefault("tags", {"value": [], "confidence": 0.8})["value"].append(tag)
+    m = re.search(r"\b(?:by|near|under|behind|at)\s+(?:the\s+)?([a-z ]{3,30})", low)
+    if m: f["location"] = {"value": m.group(1).strip(), "confidence": 0.6}
+    return f
