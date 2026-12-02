@@ -3,7 +3,7 @@ import base64, io, json, os, re
 from PIL import Image
 
 PROVIDER = os.environ.get("FC_PROVIDER", "gemini")  # gemini (free tier) | anthropic
-MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5" if PROVIDER == "anthropic" else "gemini-2.5-flash")  # run eval/list_models.py to see what your key can use
+MODEL = os.environ.get("FC_MODEL", "claude-sonnet-5-5" if PROVIDER == "anthropic" else "gemini-3.5-flash-lite")  # 2.5-flash 404s for new keys; run eval/list_models.py to see what your key can use
 
 PROMPTS = {
  "nameplate": ('Read this appliance nameplate/label. Return ONLY JSON: {"make":{"value":str|null,"confidence":0-1},'
@@ -30,7 +30,19 @@ def parse_json(text: str) -> dict:
     return json.loads(m.group(0)) if m else {}
 
 
-def extract(kind: str, image, ctx: dict, client=None) -> dict:
+def extract(kind: str, image, ctx: dict, client=None, tries: int = 4) -> dict:
+    """Retries transient 429/503 with backoff (free tier sheds load); other errors raise so the app's queue retries later."""
+    import time
+    for i in range(tries):
+        try:
+            return _extract(kind, image, ctx, client)
+        except Exception as e:
+            transient = any(c in str(e) for c in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded"))
+            if not transient or i == tries - 1: raise
+            time.sleep(2 ** (i + 1))
+
+
+def _extract(kind: str, image, ctx: dict, client=None) -> dict:
     prompt = PROMPTS[kind].format(**ctx) if kind == "damage" else PROMPTS[kind]
     if PROVIDER == "gemini":
         from google import genai
