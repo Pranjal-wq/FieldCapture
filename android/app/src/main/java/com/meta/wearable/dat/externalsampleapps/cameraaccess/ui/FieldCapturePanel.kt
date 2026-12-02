@@ -8,7 +8,9 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
+import androidx.compose.material3.OutlinedTextFieldDefaults
 import androidx.compose.material3.OutlinedTextField
 import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
@@ -34,9 +36,11 @@ fun FieldCapturePanel(vm: FieldCaptureViewModel, requestMic: suspend () -> Boole
   val s by vm.ui.collectAsStateWithLifecycle()
   val scope = rememberCoroutineScope()
   var typed by remember { mutableStateOf("") }
+  val fieldColors = OutlinedTextFieldDefaults.colors(focusedTextColor = Color.White, unfocusedTextColor = Color.White, focusedLabelColor = Color(0xFF90CAF9), unfocusedLabelColor = Color(0xFFB0BEC5))
+  val btnColors = ButtonDefaults.outlinedButtonColors(contentColor = Color.White)
   val warn = s.reconnecting || s.pending > 0
 
-  Surface(modifier = modifier.fillMaxWidth().statusBarsPadding(), color = Color(0xE6101418), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)) {
+  Surface(modifier = modifier.fillMaxWidth().statusBarsPadding(), color = Color(0xF5101418), shape = androidx.compose.foundation.shape.RoundedCornerShape(16.dp)) {
     Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
       Text(s.message, color = if (s.reconnecting) Color(0xFFFFB74D) else Color.White, fontSize = 22.sp, fontWeight = FontWeight.Bold)
       Text(
@@ -47,19 +51,19 @@ fun FieldCapturePanel(vm: FieldCaptureViewModel, requestMic: suspend () -> Boole
         if (!s.walking) {
           Button(onClick = { scope.launch { requestMic(); vm.startWalk() } }, modifier = Modifier.weight(1f).height(64.dp)) { Text("START WALK", fontSize = 18.sp) }
         } else {
-          OutlinedButton(onClick = { if (s.paused) vm.resumeWalk() else vm.pauseWalk() }, modifier = Modifier.weight(1f).height(64.dp)) {
+          OutlinedButton(onClick = { if (s.paused) vm.resumeWalk() else vm.pauseWalk() }, colors = btnColors, modifier = Modifier.weight(1f).height(64.dp)) {
             Text(if (s.paused) "RESUME" else "PAUSE", fontSize = 18.sp)
           }
           Button(onClick = vm::stopWalk, modifier = Modifier.weight(1f).height(64.dp)) { Text("END WALK", fontSize = 18.sp) }
         }
       }
       if (BuildConfig.DEBUG) { // typed commands: test without a mic, and for demos in noisy rooms
-        OutlinedTextField(typed, { typed = it }, label = { Text("debug: type a command") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(typed, { typed = it }, label = { Text("debug: type a command") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
-          OutlinedButton(onClick = { vm.onTranscript(typed); typed = "" }) { Text("Send") }
-          OutlinedButton(onClick = vm::flushNow) { Text("Upload now") }
+          OutlinedButton(onClick = { vm.onTranscript(typed); typed = "" }, colors = btnColors) { Text("Send") }
+          OutlinedButton(onClick = vm::flushNow, colors = btnColors) { Text("Upload now") }
         }
-        OutlinedTextField(s.serverUrl, vm::setServerUrl, label = { Text("server (adb reverse: http://127.0.0.1:8000)") }, singleLine = true, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(s.serverUrl, vm::setServerUrl, label = { Text("server (adb reverse: http://127.0.0.1:8000)") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
       }
     }
   }

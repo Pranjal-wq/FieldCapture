@@ -16,7 +16,10 @@ class FieldCaptureTest {
     assertEquals(VoiceCommand.Damage("master bedroom", "ceiling"), VoiceCommandParser.parse("Capture damage master bedroom ceiling"))
     assertEquals(VoiceCommand.Damage("hallway", null), VoiceCommandParser.parse("capture damage hallway"))
     assertEquals(VoiceCommand.Note("subfloor soft by the cabinet"), VoiceCommandParser.parse("Note: subfloor soft by the cabinet"))
+    assertEquals(VoiceCommand.Nameplate, VoiceCommandParser.parse("capture naeplate")) // real ASR output on a phone
+    assertEquals(VoiceCommand.Damage("kitchen", "wall"), VoiceCommandParser.parse("capture damaged kitchen wall"))
     assertNull(VoiceCommandParser.parse("capture the moment"))
+    assertNull(VoiceCommandParser.parse("capture name"))
     assertNull(VoiceCommandParser.parse("note:"))
   }
 
