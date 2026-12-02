@@ -75,6 +75,7 @@ dependencies {
   implementation(libs.mwdat.camera)
   implementation(libs.mwdat.mockdevice)
   testImplementation(kotlin("test"))
+  testImplementation("org.json:json:20240303") // android.jar org.json is a stub in JVM unit tests
   androidTestImplementation(libs.androidx.ui.test.junit4)
   androidTestImplementation(libs.androidx.test.uiautomator)
   androidTestImplementation(libs.androidx.test.rules)

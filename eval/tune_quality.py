@@ -29,3 +29,6 @@ best = max((dict(zip(grid, c)) for c in itertools.product(*grid.values())), key=
 score, tp, fp, fn = f1(best)
 print(json.dumps({"thresholds": best, "f1": round(score, 3), "retakes_caught": tp, "false_alarms": fp, "missed_bad": fn, "n": len(feat)}, indent=1))
 pathlib.Path(f"eval/thresholds{SUFFIX}.json").write_text(json.dumps(best))
+print("\nPaste into QualityGate.kt (QualityThresholds defaults) so phone and server agree:")
+print(f"data class QualityThresholds(val blur: Double = {best['blur']}.0, val lumaMin: Double = {best['luma_min']}.0, "
+      f"val lumaMax: Double = {best['luma_max']}.0, val framing: Double = {best['framing']})")

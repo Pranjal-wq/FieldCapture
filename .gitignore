@@ -8,3 +8,4 @@ local.properties
 __pycache__/
 data/synthetic/
 eval/*_synthetic.json
+eval/REPORT_synthetic.md
