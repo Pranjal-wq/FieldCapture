@@ -47,7 +47,11 @@ async def capture(job_id: str = Form(...), capture_id: str = Form(...), kind: st
         (STORE / "img").mkdir(exist_ok=True)
         fn = STORE / "img" / f"{capture_id}.jpg"; fn.write_bytes(raw); cap["image_file"] = str(fn)
     job["captures"].append(cap)
-    job["line_items"] = [li for c in job["captures"] for li in map_capture(c)]
+    seen, items = set(), []
+    for li in (li for c in job["captures"] for li in map_capture(c)):
+        if (li["code"], li["reason"]) not in seen:  # same appliance photographed twice must not be quoted twice
+            seen.add((li["code"], li["reason"])); items.append(li)
+    job["line_items"] = items
     _job_path(job_id).write_text(json.dumps(job, indent=1))
     return {"status": "ok", "job": job}
 

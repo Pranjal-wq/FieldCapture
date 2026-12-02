@@ -20,3 +20,6 @@
 - FIXED on first real-phone run (OnePlus CPH2619, Android 16): app crashed when Mock Device Kit was enabled, because the offline-queue NetworkCallback needs ACCESS_NETWORK_STATE (missing from manifest). Not reproducible on the emulator, which never reached that path.
 - FIRST REAL VOICE RESULT: Android SpeechRecognizer heard "capture naeplate" for "capture nameplate". Parser now accepts 1-2 edits on command words (VoiceCommandParser.near). Real ASR error rate still to be measured.
 - First phone run: Mock Device Kit pair/power/don/unfold -> session STARTED -> stream shows phone camera as glasses feed. Verified by screenshot.
+- FIRST END-TO-END ON REAL PHONE (OnePlus CPH2619, Android 16, Mock Device Kit, phone camera as feed): voice/typed command -> frame -> quality gate -> queue -> upload -> Gemini -> job record. Frames were NOT nameplates (a snack box, a product label): model returned None/0.0 for unreadable serial/date (no hallucination).
+- Upload was silently failing: Android blocks cleartext http by default. Fixed with usesCleartextTraffic (demo shortcut) + upload error shown in the panel. Queue kept both captures through the failure and drained after the fix (nothing lost).
+- Real-frame quality scores seen so far: blur 164-675, luma 116-133, framing 0.38-0.55 (defaults: blur>=60, luma 45-235, framing>=0.12).

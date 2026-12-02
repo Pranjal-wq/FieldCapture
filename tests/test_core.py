@@ -37,3 +37,13 @@ def test_low_confidence_and_note_need_review():
     note = {"capture_id": "n1", "kind": "note", "fields": note_fields("subfloor soft by the cabinet")}
     li = map_capture(note)[0]
     assert li["code"] == "SUBFLR-RR-SF" and li["qty"] is None and li["needs_review"]
+
+
+def test_nameplate_rules():
+    f = lambda **k: {n: {"value": v, "confidence": c} for n, (v, c) in k.items()}
+    ok = {"capture_id": "a", "kind": "nameplate", "fields": f(make=("ACME", .99), model=("X1", .99))}
+    assert [i["needs_review"] for i in map_capture(ok)] == [False]
+    junk = {"capture_id": "b", "kind": "nameplate", "fields": f(make=(None, 0), model=("VCBOCAIH", .6))}
+    assert map_capture(junk)[0]["needs_review"] is True
+    empty = {"capture_id": "c", "kind": "nameplate", "fields": f(make=(None, 0), model=(None, 0))}
+    assert map_capture(empty) == []

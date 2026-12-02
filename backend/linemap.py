@@ -1,7 +1,7 @@
 """Deterministic observation -> line item mapping. LLM extracts facts; code prices them."""
 import json, pathlib
 
-REVIEW_BELOW = 0.5
+REVIEW_BELOW = 0.8  # nameplate reads below this (e.g. a 0.6 "VCBOCAIH" model) must be confirmed by a person
 CATALOG = {i["code"]: i for i in json.loads((pathlib.Path(__file__).parent.parent / "schema/line_items.json").read_text())}
 
 
@@ -19,7 +19,8 @@ def map_capture(cap: dict) -> list:
     cf = lambda k: (f.get(k) or {}).get("confidence", 0.0)
     out = []
     if cap["kind"] == "nameplate":
-        out.append(_item("APPL-INSPECT-EA", 1, f"Appliance {v('make')} {v('model')} documented", cid, cf("model")))
+        if v("make") or v("model"):  # an unreadable plate documents nothing: no line item, the tech retakes
+            out.append(_item("APPL-INSPECT-EA", 1, f"Appliance {v('make')} {v('model')} documented", cid, min(cf("make"), cf("model"))))
     if cap["kind"] == "note" and "soft_material" in (v("tags") or []):
         out.append(_item("SUBFLR-RR-SF", None, f"note: {v('text')}", cid, cf("tags")))  # signal without a measurement
     if cap["kind"] != "damage":

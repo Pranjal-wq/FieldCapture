@@ -46,6 +46,7 @@ fun FieldCapturePanel(vm: FieldCaptureViewModel, requestMic: suspend () -> Boole
       Text(
           (if (s.listening) "● mic on" else "○ mic off") + "   saved ${s.saved}   upload queue ${s.pending}" + if (warn && s.pending > 0) " (offline ok)" else "",
           color = Color(0xFFB0BEC5), fontSize = 14.sp)
+      s.uploadError?.let { Text("upload: $it", color = Color(0xFFFFB74D), fontSize = 14.sp) }
       if (s.heard.isNotEmpty()) Text("heard: \"${s.heard}\"", color = Color(0xFF90CAF9), fontSize = 14.sp)
       Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
         if (!s.walking) {

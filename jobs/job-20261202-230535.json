@@ -1,0 +1,140 @@
+{
+ "job_id": "job-20261202-230535",
+ "started_at": "2026-12-02T23:09:12",
+ "captures": [
+  {
+   "capture_id": "job-20261202-230535-0001",
+   "kind": "nameplate",
+   "captured_at": "2026-12-02T23:05:53",
+   "image_file": "jobs\\img\\job-20261202-230535-0001.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 287.4894104003906,
+    "luma": 133.3583984375,
+    "framing": 0.4182092845439911
+   },
+   "fields": {
+    "make": {
+     "value": "JOYO",
+     "confidence": 0.99
+    },
+    "model": {
+     "value": "Fresherware",
+     "confidence": 0.99
+    },
+    "serial": {
+     "value": null,
+     "confidence": 0.0
+    },
+    "manufacture_date": {
+     "value": null,
+     "confidence": 0.0
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 113
+   }
+  },
+  {
+   "capture_id": "job-20261202-230535-0002",
+   "kind": "nameplate",
+   "captured_at": "2026-12-02T23:06:40",
+   "image_file": "jobs\\img\\job-20261202-230535-0002.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 381.3855895996094,
+    "luma": 124.576171875,
+    "framing": 0.4342252016067505
+   },
+   "fields": {
+    "make": {
+     "value": "JC",
+     "confidence": 0.6
+    },
+    "model": {
+     "value": "Fresh",
+     "confidence": 0.5
+    },
+    "serial": {
+     "value": null,
+     "confidence": 0.0
+    },
+    "manufacture_date": {
+     "value": null,
+     "confidence": 0.0
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 108
+   }
+  },
+  {
+   "capture_id": "job-20261202-230535-0003",
+   "kind": "nameplate",
+   "captured_at": "2026-12-02T23:06:52",
+   "image_file": "jobs\\img\\job-20261202-230535-0003.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 164.07276916503906,
+    "luma": 115.65278625488281,
+    "framing": 0.5500542521476746
+   },
+   "fields": {
+    "make": {
+     "value": null,
+     "confidence": 0
+    },
+    "model": {
+     "value": "VCBOCAIH",
+     "confidence": 0.6
+    },
+    "serial": {
+     "value": null,
+     "confidence": 0
+    },
+    "manufacture_date": {
+     "value": null,
+     "confidence": 0
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 110
+   }
+  }
+ ],
+ "line_items": [
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance JOYO Fresherware documented",
+   "source_capture": "job-20261202-230535-0001",
+   "confidence": 0.99,
+   "est_cost": 95.0,
+   "needs_review": false
+  },
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance JC Fresh documented",
+   "source_capture": "job-20261202-230535-0002",
+   "confidence": 0.5,
+   "est_cost": 95.0,
+   "needs_review": false
+  },
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance None VCBOCAIH documented",
+   "source_capture": "job-20261202-230535-0003",
+   "confidence": 0.6,
+   "est_cost": 95.0,
+   "needs_review": false
+  }
+ ]
+}

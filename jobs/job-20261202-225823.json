@@ -1,0 +1,52 @@
+{
+ "job_id": "job-20261202-225823",
+ "started_at": "2026-12-02T23:09:07",
+ "captures": [
+  {
+   "capture_id": "job-20261202-225823-0001",
+   "kind": "nameplate",
+   "captured_at": "2026-12-02T23:02:24",
+   "image_file": "jobs\\img\\job-20261202-225823-0001.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 675.403076171875,
+    "luma": 127.89910125732422,
+    "framing": 0.3832763433456421
+   },
+   "fields": {
+    "make": {
+     "value": "The Belgian Waffle Co.",
+     "confidence": 0.85
+    },
+    "model": {
+     "value": null,
+     "confidence": 0
+    },
+    "serial": {
+     "value": null,
+     "confidence": 0
+    },
+    "manufacture_date": {
+     "value": null,
+     "confidence": 0
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 106
+   }
+  }
+ ],
+ "line_items": [
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance The Belgian Waffle Co. None documented",
+   "source_capture": "job-20261202-225823-0001",
+   "confidence": 0,
+   "est_cost": 95.0,
+   "needs_review": true
+  }
+ ]
+}

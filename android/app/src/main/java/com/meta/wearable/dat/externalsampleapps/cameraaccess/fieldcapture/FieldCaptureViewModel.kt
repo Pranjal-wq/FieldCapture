@@ -40,6 +40,7 @@ data class FieldUiState(
     val saved: Int = 0,
     val reconnecting: Boolean = false,
     val serverUrl: String = "http://127.0.0.1:8000",
+    val uploadError: String? = null,
 )
 
 /**
@@ -236,7 +237,7 @@ class FieldCaptureViewModel(app: Application, private val camera: CameraViewMode
         }
       } finally {
         flushLock.unlock()
-        _ui.update { it.copy(pending = queue.pending().size) }
+        _ui.update { it.copy(pending = queue.pending().size, uploadError = if (queue.pending().isEmpty()) null else Uploader.lastError) }
       }
     }
   }

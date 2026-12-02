@@ -33,3 +33,15 @@ def test_rejects_path_traversal(tmp_path, monkeypatch):
     c = _client(tmp_path, monkeypatch)
     r = c.post("/capture", data=dict(job_id="j", capture_id="../../x", kind="note", captured_at="t", text="a"))
     assert r.status_code == 400
+
+
+def test_same_nameplate_twice_is_one_line_item(tmp_path, monkeypatch):
+    fake = lambda kind, raw, ctx: {"usage": {"in": 1, "out": 1}, "fields": {
+        "make": {"value": "ACME", "confidence": .99}, "model": {"value": "X1", "confidence": .99}}}
+    monkeypatch.setattr(appmod.ex, "extract", fake)
+    c = _client(tmp_path, monkeypatch)
+    img = io.BytesIO(); Image.fromarray(np.random.default_rng(0).integers(0, 255, (200, 200, 3), dtype=np.uint8)).save(img, "JPEG")
+    for cid in ("a", "b"):
+        j = c.post("/capture", data=dict(job_id="j3", capture_id=cid, kind="nameplate", captured_at="t"),
+                   files={"image": ("f.jpg", img.getvalue(), "image/jpeg")}).json()["job"]
+    assert len(j["captures"]) == 2 and len(j["line_items"]) == 1

@@ -10,6 +10,9 @@ import org.json.JSONObject
 object Uploader {
   enum class Result { OK, RETRY, REJECTED }
 
+  /** Last failure reason, shown in the panel: a silent retry hid the cleartext-HTTP block on the first phone run. */
+  @Volatile var lastError: String? = null
+
   fun send(baseUrl: String, metaJson: String, jpeg: ByteArray?): Result {
     val meta = JSONObject(metaJson)
     val boundary = "fc" + UUID.randomUUID().toString().replace("-", "")
@@ -31,12 +34,14 @@ object Uploader {
         out.write("--$boundary--\r\n".toByteArray())
       }
       val code = c.responseCode
+      lastError = if (code == 200) null else "HTTP $code"
       return when {
         code == 200 -> Result.OK
         code in 400..499 && code != 408 && code != 429 -> Result.REJECTED
         else -> Result.RETRY
       }
     } catch (e: IOException) {
+      lastError = e.message ?: e.javaClass.simpleName
       return Result.RETRY
     } finally {
       c.disconnect()
