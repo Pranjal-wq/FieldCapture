@@ -1,12 +1,17 @@
+import os
 """Pick quality thresholds by sweeping each one against the human 'usable' label (maximise F1 on retake-needed)."""
 import csv, itertools, json, sys, pathlib
 from PIL import Image
 from backend import quality
 
-rows = list(csv.DictReader(open("data/labels/labels.csv")))
+D = os.environ.get("FC_DATA")  # set to data/synthetic for pipeline smoke runs; unset = the real set
+RAW = D or "data/raw"
+LABELS = f"{D}/labels.csv" if D else "data/labels/labels.csv"
+SUFFIX = "_synthetic" if D else ""  # smoke runs must never overwrite real results/thresholds
+rows = list(csv.DictReader(open(LABELS)))
 feat = []
 for r in rows:
-    g = quality._gray(Image.open(f"data/raw/{r['file']}"))
+    g = quality._gray(Image.open(f"{RAW}/{r['file']}"))
     feat.append((quality.blur_score(g), float(g.mean()), quality.framing_score(g), r["usable"] == "1"))
 
 
@@ -23,4 +28,4 @@ grid = {"blur": [10, 20, 30, 45, 60, 80, 120, 200], "luma_min": [25, 35, 45, 55,
 best = max((dict(zip(grid, c)) for c in itertools.product(*grid.values())), key=lambda t: (f1(t)[0], -f1(t)[2]))
 score, tp, fp, fn = f1(best)
 print(json.dumps({"thresholds": best, "f1": round(score, 3), "retakes_caught": tp, "false_alarms": fp, "missed_bad": fn, "n": len(feat)}, indent=1))
-pathlib.Path("eval/thresholds.json").write_text(json.dumps(best))
+pathlib.Path(f"eval/thresholds{SUFFIX}.json").write_text(json.dumps(best))

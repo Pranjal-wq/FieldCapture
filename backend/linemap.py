@@ -1,13 +1,16 @@
 """Deterministic observation -> line item mapping. LLM extracts facts; code prices them."""
 import json, pathlib
 
+REVIEW_BELOW = 0.5
 CATALOG = {i["code"]: i for i in json.loads((pathlib.Path(__file__).parent.parent / "schema/line_items.json").read_text())}
 
 
 def _item(code, qty, reason, cap_id, conf):
     c = CATALOG[code]
-    return {"code": code, "qty": round(qty, 1), "unit": c["unit"], "reason": reason,
-            "source_capture": cap_id, "confidence": round(conf, 2), "est_cost": round(qty * c["unit_price"], 2)}
+    return {"code": code, "qty": None if qty is None else round(qty, 1), "unit": c["unit"], "reason": reason,
+            "source_capture": cap_id, "confidence": round(conf, 2),
+            "est_cost": None if qty is None else round(qty * c["unit_price"], 2),
+            "needs_review": qty is None or conf < REVIEW_BELOW}  # low confidence or unknown qty: a human confirms before it is quoted
 
 
 def map_capture(cap: dict) -> list:
@@ -17,6 +20,8 @@ def map_capture(cap: dict) -> list:
     out = []
     if cap["kind"] == "nameplate":
         out.append(_item("APPL-INSPECT-EA", 1, f"Appliance {v('make')} {v('model')} documented", cid, cf("model")))
+    if cap["kind"] == "note" and "soft_material" in (v("tags") or []):
+        out.append(_item("SUBFLR-RR-SF", None, f"note: {v('text')}", cid, cf("tags")))  # signal without a measurement
     if cap["kind"] != "damage":
         return out
     surface, dtype, sqft = (v("surface") or "").lower(), (v("damage_type") or "").lower(), v("size_sqft")

@@ -14,7 +14,7 @@
     "image_file":{"type":["string","null"]},
     "quality":{"type":"object","properties":{"blur":{"type":"number"},"luma":{"type":"number"},"framing":{"type":"number"},"retakes":{"type":"integer"}}},
     "fields":{"type":"object","additionalProperties":{"$ref":"#/$defs/field"}}}},
-  "line_item":{"type":"object","required":["code","qty","unit","reason","source_capture","confidence"]}
+  "line_item":{"type":"object","required":["code","qty","unit","reason","source_capture","confidence","needs_review"]}
  },
  "properties":{
   "job_id":{"type":"string"},

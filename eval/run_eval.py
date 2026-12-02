@@ -13,21 +13,27 @@ def correct(field, pred, truth):
     if field == "size_sqft":
         try: return abs(float(pred) - float(truth)) <= 0.3 * float(truth)
         except (TypeError, ValueError): return False
+    if field == "make":  # "ACME APPLIANCES" is the right make for truth "ACME": accept truth as a whole word of the answer
+        return norm(truth) != "" and norm(truth) in [norm(w) for w in str(pred or "").split()]
     return norm(pred) == norm(truth) and norm(truth) != ""
 
 
-rows = [r for r in csv.DictReader(open("data/labels/labels.csv"))]
+D = os.environ.get("FC_DATA")  # set to data/synthetic for pipeline smoke runs; unset = the real set
+RAW = D or "data/raw"
+LABELS = f"{D}/labels.csv" if D else "data/labels/labels.csv"
+SUFFIX = "_synthetic" if D else ""  # smoke runs must never overwrite real results/thresholds
+rows = list(csv.DictReader(open(LABELS)))
 res, cost, lat = [], 0.0, []
 for r in rows:
     t0 = time.time()
-    out = ex.extract(r["kind"], f"data/raw/{r['file']}", {"room": r.get("room") or "unknown", "surface": "unknown"})
+    out = ex.extract(r["kind"], f"{RAW}/{r['file']}", {"room": r.get("room") or "unknown", "surface": "unknown"})
     lat.append(time.time() - t0); cost += out["usage"]["in"] * PRICE["in"] + out["usage"]["out"] * PRICE["out"]
     for f in FIELDS[r["kind"]]:
         if not r[f]: continue  # no ground truth for this field
         p = out["fields"].get(f, {})
         res.append({"file": r["file"], "field": f, "lighting": r["lighting"], "pred": p.get("value"), "truth": r[f],
                     "conf": p.get("confidence", 0), "ok": correct(f, p.get("value"), r[f])})
-json.dump(res, open("eval/results.json", "w"), indent=1)
+json.dump(res, open(f"eval/results{SUFFIX}.json", "w"), indent=1)
 
 by = collections.defaultdict(list)
 for x in res: by[(x["field"], "all")].append(x); by[(x["field"], x["lighting"])].append(x)

@@ -28,3 +28,12 @@ def test_linemap_wall_stain_and_no_size():
 def test_note_and_json():
     assert "soft_material" in note_fields("subfloor soft by the cabinet")["tags"]["value"]
     assert parse_json('x ```{"a":1}``` y') == {"a": 1}
+
+
+def test_low_confidence_and_note_need_review():
+    f = lambda c, **k: {n: {"value": v, "confidence": c} for n, v in k.items()}
+    cap = {"capture_id": "c1", "kind": "damage", "fields": f(.2, room="k", surface="wall", damage_type="water stain", size_sqft=10)}
+    assert all(i["needs_review"] for i in map_capture(cap))
+    note = {"capture_id": "n1", "kind": "note", "fields": note_fields("subfloor soft by the cabinet")}
+    li = map_capture(note)[0]
+    assert li["code"] == "SUBFLR-RR-SF" and li["qty"] is None and li["needs_review"]
