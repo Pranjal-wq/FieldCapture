@@ -40,13 +40,32 @@ def clip_date(out: dict) -> dict:
     return out
 
 
+KEY = {"nameplate": ("make", "model"), "damage": ("damage_type", "size_sqft")}
+
+
+def _empty(kind: str, out: dict) -> bool:
+    """Model answered but nothing usable survived parsing (seen live: damage photo -> only the spoken room/surface)."""
+    return not any((out["fields"].get(k) or {}).get("value") not in (None, "") for k in KEY.get(kind, ()))
+
+
+def flag_serial(out: dict) -> dict:
+    """Serial is the weakest field (near-miss characters at high confidence, see eval): never trust it unreviewed."""
+    s = out.get("fields", {}).get("serial")
+    if isinstance(s, dict) and s.get("value"): s["needs_review"] = True
+    return out
+
+
 def extract(kind: str, image, ctx: dict, client=None, tries: int = 4) -> dict:
-    """Retries transient 429/503 with backoff (free tier sheds load); other errors raise so the app's queue retries later."""
+    """Retries transient 429/503 with backoff (free tier sheds load) and one extra pass on an empty answer;
+    other errors raise so the app's queue retries later."""
     import time
+    empty_retries = 1
     for i in range(tries):
         try:
             out = _extract(kind, image, ctx, client)
-            return clip_date(out) if kind == "nameplate" else out
+            if kind in KEY and _empty(kind, out) and empty_retries:
+                empty_retries -= 1; continue
+            return flag_serial(clip_date(out)) if kind == "nameplate" else out
         except Exception as e:
             transient = any(c in str(e) for c in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded"))
             if not transient or i == tries - 1: raise

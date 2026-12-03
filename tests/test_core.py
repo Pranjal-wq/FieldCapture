@@ -2,7 +2,8 @@ import numpy as np
 from PIL import Image, ImageFilter
 from backend import quality
 from backend.linemap import map_capture
-from backend.extract import clip_date, note_fields, parse_json
+from backend import extract as ex
+from backend.extract import clip_date, flag_serial, note_fields, parse_json
 
 
 def _noise(seed=0): return Image.fromarray(np.random.default_rng(seed).integers(0, 255, (400, 300, 3), dtype=np.uint8))
@@ -58,3 +59,11 @@ def test_clip_date():
     f = lambda v: clip_date({"fields": {"manufacture_date": {"value": v, "confidence": .9}}})["fields"]["manufacture_date"]["value"]
     assert f("2017-07-10") == "2017-07" and f("2024-12") == "2024-12" and f("2013") == "2013" and f(None) is None
     assert clip_date({"fields": {}}) == {"fields": {}}
+
+
+def test_empty_answer_is_retried_and_serial_flagged(monkeypatch):
+    answers = iter([{"fields": {}, "usage": {}}, {"fields": {"make": {"value": "ACME", "confidence": .9}, "serial": {"value": "S1", "confidence": .9}}, "usage": {}}])
+    monkeypatch.setattr(ex, "_extract", lambda *a: next(answers))
+    out = ex.extract("nameplate", None, {})
+    assert out["fields"]["make"]["value"] == "ACME" and out["fields"]["serial"]["needs_review"] is True
+    assert "needs_review" not in flag_serial({"fields": {"serial": {"value": None}}})["fields"]["serial"]
