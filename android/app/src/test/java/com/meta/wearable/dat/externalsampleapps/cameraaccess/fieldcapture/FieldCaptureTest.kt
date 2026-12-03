@@ -25,6 +25,17 @@ class FieldCaptureTest {
   }
 
   @Test
+  fun voiceTolerantOfAsrVariants() {
+    // Plausible recognizer outputs (simulated, not measured on a phone): plural/tense/spacing slips must still work.
+    for (h in listOf("captured nameplate", "capture nameplates", "capture name plate", "Capture Nameplate.", "capture nameplat"))
+      assertEquals(VoiceCommand.Nameplate, VoiceCommandParser.parse(h))
+    assertEquals(VoiceCommand.Damage("kitchen", "wall"), VoiceCommandParser.parse("capture damaged kitchen wall"))
+    // Noise must not trigger a capture.
+    for (h in listOf("picture nameplate", "pick up the nameplate", "capture the plate", "damage", "uh", ""))
+      assertEquals(null, VoiceCommandParser.parse(h))
+  }
+
+  @Test
   fun quality() {
     val w = 100
     val h = 100

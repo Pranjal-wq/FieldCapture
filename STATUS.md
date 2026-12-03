@@ -76,3 +76,6 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 
 ## 40-photo eval (final)
 15 more own photos labelled (48.jpg dropped, byte-identical to 47). Eval rerun: make 88%, date 100%, model 70%, serial 14% (1/7), damage_type 67%, surface 64%. Quality gate disagrees with my `usable` label on 19/40 (conservative in low light); not retuned, needs verified labels. Details in eval/REPORT.md. Tests: 11 pass.
+
+## Voice (what is and is not covered)
+Real phone, earlier session: one real-ASR result recorded ("capture naeplate", fixed by 1-2 edit tolerance). Added `voiceTolerantOfAsrVariants` unit test: plurals/tense/spacing/case variants accepted, look-alike noise ("picture nameplate", "capture the plate", bare "damage") rejected; JVM tests pass. These variants are simulated, not measured. A real error rate still needs ~30 spoken commands on a phone (not done; no phone available now).
