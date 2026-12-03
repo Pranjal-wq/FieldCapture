@@ -1,0 +1,133 @@
+{
+ "job_id": "job-20261203-131810",
+ "started_at": "2026-12-03T13:18:58",
+ "captures": [
+  {
+   "capture_id": "job-20261203-131810-0001",
+   "kind": "nameplate",
+   "captured_at": "2026-12-03T13:18:57",
+   "image_file": "jobs\\img\\job-20261203-131810-0001.jpg",
+   "quality": {
+    "retakes": 1,
+    "blur": 3645.845458984375,
+    "luma": 135.24098205566406,
+    "highlight": 202.0,
+    "framing": 0.26774832606315613
+   },
+   "fields": {
+    "make": {
+     "value": "Samsung",
+     "confidence": 0.99
+    },
+    "model": {
+     "value": "EP-TA50IWE",
+     "confidence": 0.95
+    },
+    "serial": {
+     "value": "SC1J710SS/A-E",
+     "confidence": 0.9
+    },
+    "manufacture_date": {
+     "value": "2017-07",
+     "confidence": 0.95
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 135
+   }
+  },
+  {
+   "capture_id": "job-20261203-131810-0002",
+   "kind": "damage",
+   "captured_at": "2026-12-03T13:19:44",
+   "image_file": "jobs\\img\\job-20261203-131810-0002.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 463.4563293457031,
+    "luma": 158.2055206298828,
+    "highlight": 213.0,
+    "framing": 0.27168428897857666
+   },
+   "fields": {
+    "room": {
+     "value": "kitchen",
+     "confidence": 1.0
+    },
+    "surface": {
+     "value": "floor",
+     "confidence": 1.0
+    },
+    "damage_type": {
+     "value": "water stain",
+     "confidence": 0.6
+    },
+    "size_sqft": {
+     "value": 0.5,
+     "confidence": 0.2
+    }
+   },
+   "usage": {
+    "in": 1214,
+    "out": 81
+   }
+  },
+  {
+   "capture_id": "job-20261203-131810-0003",
+   "kind": "note",
+   "captured_at": "2026-12-03T13:20:09",
+   "image_file": null,
+   "quality": {
+    "retakes": 0
+   },
+   "fields": {
+    "text": {
+     "value": "subfloor soft by the dishwasher",
+     "confidence": 1.0
+    },
+    "tags": {
+     "value": [
+      "soft_material"
+     ],
+     "confidence": 0.8
+    },
+    "location": {
+     "value": "dishwasher",
+     "confidence": 0.6
+    }
+   }
+  }
+ ],
+ "line_items": [
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance Samsung EP-TA50IWE documented",
+   "source_capture": "job-20261203-131810-0001",
+   "confidence": 0.95,
+   "est_cost": 95.0,
+   "needs_review": false
+  },
+  {
+   "code": "FLR-RR-SF",
+   "qty": 0.5,
+   "unit": "sqft",
+   "reason": "water stain on floor in kitchen",
+   "source_capture": "job-20261203-131810-0002",
+   "confidence": 0.2,
+   "est_cost": 3.4,
+   "needs_review": true
+  },
+  {
+   "code": "SUBFLR-RR-SF",
+   "qty": null,
+   "unit": "sqft",
+   "reason": "note: subfloor soft by the dishwasher",
+   "source_capture": "job-20261203-131810-0003",
+   "confidence": 0.8,
+   "est_cost": null,
+   "needs_review": true
+  }
+ ]
+}

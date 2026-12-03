@@ -53,3 +53,11 @@ STILL NOT VERIFIED: reconnect watchdog (mock cannot drop the link), real glasses
 - rot180 0.58, rot90 0.68: rotation is survivable; one rot180 Lenovo returned the part number as the model.
 - Mild blur (radius 3 at 1600 px) already costs half the accuracy (0.42), so "hold still" matters more than the rule label assumed.
 - Product implication: treat serial (and model) as needs_review unless a human confirms; a QR/barcode read on the label would be the real fix (Lenovo plate has one).
+
+## Emulator walks with the user's own photos (2026-12-03) -> `samples/`
+Three scripted walks (typed commands, Mock Device Kit video + chosen still = own photos, Gemini backend). Records: `samples/job-20261203-131543.json` (Lenovo plate + wall mold + 3 priced items), `-131810.json` (dark Samsung plate -> "Too dark. Turn on a light or step closer." -> retake with sharp photo saved, retakes=1, then kitchen floor + note -> SUBFLR item qty null needs_review), `-132148.json` (Apple charger + bedroom wall + note). Evidence images are in `jobs/img/` (own photos, not committed yet).
+- Failure caught and recovered on camera-less hardware: Job 2, the demo moment. Gate scores: dark Samsung blur 338 / bright 69 (rejected), retake blur 13526 / bright 210 (saved).
+- Gate MISS: a motion-blurred Lenovo photo (blur 503, bright 181) passed the gate and was saved; extraction then returned all fields null (record discarded from samples). Same finding as the augmented set: the Laplacian score is too high for rotated/smeared text.
+- Extraction gap: Job 3's wall photo returned only the spoken room/surface (no damage_type / size_sqft) -> no line item. The model answered, the parser kept nothing; it is the same photo that gave "mold, 1.5 sqft" in Job 1, so damage output is not stable run to run. Needs a retry-on-empty or a schema-forced response.
+- Lenovo serial came back as `8SGX21J7553701SG4CT160R` (conf 0.9): serial + a neighbouring code merged and "1" vs "I" style ambiguity; check against `data/labels/labels.csv`.
+- Mock quirk: the live preview is the video, the capture is the still, so the screen can show a different object than the one captured.

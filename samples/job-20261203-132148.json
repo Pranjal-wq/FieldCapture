@@ -1,0 +1,102 @@
+{
+ "job_id": "job-20261203-132148",
+ "started_at": "2026-12-03T13:22:00",
+ "captures": [
+  {
+   "capture_id": "job-20261203-132148-0001",
+   "kind": "nameplate",
+   "captured_at": "2026-12-03T13:22:00",
+   "image_file": "jobs\\img\\job-20261203-132148-0001.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 237.0080108642578,
+    "luma": 134.4544219970703,
+    "highlight": 206.0,
+    "framing": 0.4087274670600891
+   },
+   "fields": {
+    "make": {
+     "value": "Apple",
+     "confidence": 0.99
+    },
+    "model": {
+     "value": "A2348",
+     "confidence": 0.9
+    },
+    "serial": {
+     "value": "C4H1062GFNLJYQVQP",
+     "confidence": 0.6
+    },
+    "manufacture_date": {
+     "value": null,
+     "confidence": 0
+    }
+   },
+   "usage": {
+    "in": 1157,
+    "out": 129
+   }
+  },
+  {
+   "capture_id": "job-20261203-132148-0002",
+   "kind": "damage",
+   "captured_at": "2026-12-03T13:22:50",
+   "image_file": "jobs\\img\\job-20261203-132148-0002.jpg",
+   "quality": {
+    "retakes": 0,
+    "blur": 533.3616333007812,
+    "luma": 107.71180725097656,
+    "highlight": 178.0,
+    "framing": 0.33785146474838257
+   },
+   "fields": {
+    "room": {
+     "value": "bedroom",
+     "confidence": 1.0
+    },
+    "surface": {
+     "value": "wall",
+     "confidence": 1.0
+    }
+   },
+   "usage": {
+    "in": 1214,
+    "out": 87
+   }
+  },
+  {
+   "capture_id": "job-20261203-132148-0003",
+   "kind": "note",
+   "captured_at": "2026-12-03T13:23:13",
+   "image_file": null,
+   "quality": {
+    "retakes": 0
+   },
+   "fields": {
+    "text": {
+     "value": "wall is wet and has a smell",
+     "confidence": 1.0
+    },
+    "tags": {
+     "value": [
+      "moisture",
+      "odor"
+     ],
+     "confidence": 0.8
+    }
+   }
+  }
+ ],
+ "line_items": [
+  {
+   "code": "APPL-INSPECT-EA",
+   "qty": 1,
+   "unit": "each",
+   "reason": "Appliance Apple A2348 documented",
+   "source_capture": "job-20261203-132148-0001",
+   "confidence": 0.9,
+   "est_cost": 95.0,
+   "needs_review": false
+  }
+ ]
+}

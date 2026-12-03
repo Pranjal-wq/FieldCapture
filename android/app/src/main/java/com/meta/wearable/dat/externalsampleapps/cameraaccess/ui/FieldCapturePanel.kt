@@ -7,6 +7,9 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
+import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.material3.Button
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.OutlinedButton
@@ -59,7 +62,8 @@ fun FieldCapturePanel(vm: FieldCaptureViewModel, requestMic: suspend () -> Boole
         }
       }
       if (BuildConfig.DEBUG) { // typed commands: test without a mic, and for demos in noisy rooms
-        OutlinedTextField(typed, { typed = it }, label = { Text("debug: type a command") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth())
+        OutlinedTextField(typed, { typed = it }, label = { Text("debug: type a command") }, singleLine = true, colors = fieldColors, modifier = Modifier.fillMaxWidth(),
+            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Send), keyboardActions = KeyboardActions(onSend = { vm.onTranscript(typed); typed = "" })) // Enter sends: scripted walks do not depend on button position
         Row(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
           OutlinedButton(onClick = { vm.onTranscript(typed); typed = "" }, colors = btnColors) { Text("Send") }
           OutlinedButton(onClick = vm::flushNow, colors = btnColors) { Text("Upload now") }
