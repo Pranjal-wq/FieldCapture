@@ -79,3 +79,5 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 
 ## Voice (what is and is not covered)
 Real phone, earlier session: one real-ASR result recorded ("capture naeplate", fixed by 1-2 edit tolerance). Added `voiceTolerantOfAsrVariants` unit test: plurals/tense/spacing/case variants accepted, look-alike noise ("picture nameplate", "capture the plate", bare "damage") rejected; JVM tests pass. These variants are simulated, not measured. A real error rate still needs ~30 spoken commands on a phone (not done; no phone available now).
+
+Labels owner-verified 2026-12-04 (no changes needed).

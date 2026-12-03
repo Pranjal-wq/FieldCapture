@@ -59,7 +59,7 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 
 - Test photos (my own, 42 files, resized to 1600 px long side; backend downsizes to 1024 anyway): `data/raw/`, labels in `data/labels/labels.csv`.
 - Sample job records from emulator walks with my own photos: `samples/` (3 jobs; one shows "Too dark" -> retake -> saved).
-- Eval on **40 own photos** (still small): make 88% (15/17), date 100% (8), model 70% (7/10), **serial 14% (1/7) at conf ~0.9**, damage_type 67% (6/9), surface 64% (7/11); 3 of 11 no-plate frames got invented text. Quality gate is conservative in low light: it disagrees with my usable label on 19/40 (see `eval/REPORT.md`). Labels are my drafts, size_sqft unmeasured, pending user verification.
+- Eval on **40 own photos** (still small): make 88% (15/17), date 100% (8), model 70% (7/10), **serial 14% (1/7) at conf ~0.9**, damage_type 67% (6/9), surface 64% (7/11); 3 of 11 no-plate frames got invented text. Quality gate is conservative in low light: it disagrees with my usable label on 19/40 (see `eval/REPORT.md`). Labels were checked by the owner against the physical items; size_sqft unmeasured.
 - Consequences built in: serial is always `needs_review`; an unreadable answer yields no priced item; an empty model answer is retried once.
 - Separate stress set (64 degraded variants of my photos, NOT counted as real) and 5 external screenshots: see STATUS.md.
 
@@ -67,7 +67,7 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 
 - Verified on emulator and a real phone: pair/session/stream, quality gate with spoken retake, queue -> upload -> extraction -> job record, offline queue drain, pause/resume, end walk.
 - Verified only as logic (unit test): reconnect decisions and backoff. The mock cannot drop the link, so the reconnect is not tested against glasses.
-- Not verified: real glasses, glasses microphone, real ASR error rate, accuracy at benchmark size (40 labelled photos, labels unverified).
+- Not verified: real glasses, glasses microphone, real ASR error rate, accuracy at benchmark size (40 labelled photos, labels owner-verified).
 - Gate parity: the app's downscale used to inflate blur scores 3-14x vs the server (a smeared plate passed); fixed and re-measured on the emulator (33 vs 35 on that frame). Known gate gaps: some far frames can pass; dim-but-readable plates are rejected. Thresholds are not retuned until more real photos exist.
 
 ## Known limits

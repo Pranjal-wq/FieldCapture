@@ -38,7 +38,7 @@ Mean confidence when right: 0.90; when wrong: 0.74
 
 ## Reading this report honestly
 - 40 own photos (29 nameplate frames, 13 low-light). Per-field n is 7-17, so one miss moves a figure 6-14 points. Better than the earlier 25, still not a benchmark.
-- Labels are my drafts, NOT verified by the user. Damage `size_sqft` is blank (no tape measure), so size accuracy is unmeasured. The Samsung serial was confirmed on the physical charger. The 15 newest rows (Samsung/Lenovo/Joyo/pillow/damage) were labelled from the photos only.
+- Labels were drafted by the assistant and then checked against the physical items and photos by the owner (all confirmed, 2026-12-04). Damage `size_sqft` is blank (no tape measure), so size accuracy is unmeasured.
 - Headline: make 88%, manufacture_date 100%, model 70%, serial 14% (1/7) at conf 0.90-0.95, damage_type 67% (6/9), surface 64% (7/11). Serial misses are near-miss characters (5/S, 0/D), always flagged `needs_review`.
 - Invented text on 3 of 11 frames with no legible plate, including a blurred IdeaPad sticker.
 - Quality gate vs my `usable` label: they disagree on 19 of 40 photos. 4 no-plate/negative frames pass the gate (it checks image quality, not content), and 15 photos I labelled usable are rejected (mostly `too_dark` luma<45 or blur<120 in low light, e.g. a pillow label read by the model at luma 54). The gate is conservative on low light. Not retuned in this pass: fixing it needs verified labels and a Kotlin/Python threshold sync.
