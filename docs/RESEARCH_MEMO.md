@@ -22,7 +22,7 @@ Scope: what I learned by building FieldCapture, not a restatement of the docs. E
 ## Capture quality: what the numbers said
 
 - **Mean brightness cannot detect "dark" on a phone.** Auto-exposure keeps the mean near 90 even when nothing is bright. On 8 real frames the unreadable plates had a 95th-percentile brightness of 155-156 and the readable ones 193-219, so the gate uses p95 >= 170 plus blur (Laplacian variance) >= 120. Provisional: 8 frames is too few, and the real eval set replaces it.
-- **Kotlin and Python scores are not interchangeable.** The app and the server both run the gate and they resize differently (blur 3885 vs 2439 on the same image). Both agreed on pass/fail in my runs, but tune on one side and leave a margin on the other. Parity on real frames is not measured yet.
+- **Kotlin and Python gates disagreed, and it let a bad frame through.** On the same real frames the app read blur 3-14x higher than the server (11047 vs 2499; a smeared plate 503 vs 35), because one big bilinear downscale aliases and inflates the Laplacian variance. The smeared plate passed the app's gate. Fixed by halving repeatedly (a 2x2 average, like PIL) and re-measured on the emulator: 33 vs 35 on the smeared frame, 2171 vs 2499 on a sharp one. Lesson: an "identical math" port is not identical until you compare numbers on real frames.
 - **Retake design.** One spoken instruction at a time, at most 2 prompts, then save the best of a 3-frame burst flagged low-quality. Blocking the tech in an attic is worse than a flagged bad photo. Verified on the emulator (two prompts, then a low-quality save).
 
 ## What I would ask Meta, or test next
