@@ -23,11 +23,13 @@ RAW = D or "data/raw"
 LABELS = f"{D}/labels.csv" if D else "data/labels/labels.csv"
 SUFFIX = "_synthetic" if D else ""  # smoke runs must never overwrite real results/thresholds
 rows = list(csv.DictReader(open(LABELS)))
-res, cost, lat = [], 0.0, []
+res, cost, lat, blank = [], 0.0, [], []  # blank = plates with no legible text: any confident answer is invented
 for r in rows:
     t0 = time.time()
     out = ex.extract(r["kind"], f"{RAW}/{r['file']}", {"room": r.get("room") or "unknown", "surface": "unknown"})
     lat.append(time.time() - t0); cost += out["usage"]["in"] * PRICE["in"] + out["usage"]["out"] * PRICE["out"]
+    if r["kind"] == "nameplate" and not any(r[f] for f in FIELDS["nameplate"]):
+        blank.append((r["file"], [f for f in FIELDS["nameplate"] if out["fields"].get(f, {}).get("value") and out["fields"][f].get("confidence", 0) >= 0.5]))
     for f in FIELDS[r["kind"]]:
         if not r[f]: continue  # no ground truth for this field
         p = out["fields"].get(f, {})
@@ -42,6 +44,7 @@ for (f, l), xs in sorted(by.items()):
     ok = [x["conf"] for x in xs if x["ok"]]; bad = [x["conf"] for x in xs if not x["ok"]]
     m = lambda a: round(sum(a) / len(a), 2) if a else "-"
     print(f"{f},{l},{len(xs)},{sum(x['ok'] for x in xs)/len(xs):.2f},{m(ok)},{m(bad)}")
+if blank: print(f"\nInvented text (conf>=0.5) on {sum(bool(b[1]) for b in blank)}/{len(blank)} frames with no legible plate: {[b for b in blank if b[1]]}")
 print(f"\nfiles={len(rows)} cost=${cost:.3f} (${cost/max(len(rows),1):.4f}/frame) p50 latency={sorted(lat)[len(lat)//2]:.1f}s")
 print("\nFive worst failures (wrong with highest confidence):")
 for x in sorted([x for x in res if not x["ok"]], key=lambda x: -x["conf"])[:5]: print(x)

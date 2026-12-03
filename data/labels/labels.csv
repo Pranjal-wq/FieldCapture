@@ -1,0 +1,11 @@
+file,kind,lighting,usable,make,model,serial,manufacture_date,room,surface,damage_type,size_sqft
+np_lenovo_adapter.jpg,nameplate,normal,1,Lenovo,ADP-65ME B,8SGX21J75537D1SG,2024-12,,,,
+np_samsung_charger.jpg,nameplate,normal,1,Samsung,EP-TA50IWE,SC1J7105S/A-E,2017-07,,,,
+np_heater_label.jpg,nameplate,normal,1,,,,,,,,
+np_lenovo_adapter_blur.jpg,nameplate,normal,0,,,,,,,,
+ctx_heater_wide.jpg,nameplate,normal,0,,,,,,,,
+neg_socket_switch.jpg,nameplate,normal,0,,,,,,,,
+neg_socket_door.jpg,nameplate,normal,0,,,,,,,,
+lowlight_posters.jpg,nameplate,low,0,,,,,,,,
+dm_tile_grout.jpg,damage,normal,1,,,,,bathroom,wall,,
+dm_wall_window_stain.jpg,damage,normal,1,,,,,bathroom,wall,,
