@@ -13,3 +13,6 @@ eval/REPORT_synthetic.md
 data/video/
 data/raw/
 data/external/
+data/aug/
+eval/*_aug.json
+eval/*_external.json

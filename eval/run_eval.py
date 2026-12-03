@@ -21,7 +21,7 @@ def correct(field, pred, truth):
 D = os.environ.get("FC_DATA")  # set to data/synthetic for pipeline smoke runs; unset = the real set
 RAW = D or "data/raw"
 LABELS = f"{D}/labels.csv" if D else "data/labels/labels.csv"
-SUFFIX = "_synthetic" if D else ""  # smoke runs must never overwrite real results/thresholds
+SUFFIX = "_" + os.path.basename(D.rstrip("/\\")) if D else ""  # smoke/aug/external runs must never overwrite real results/thresholds
 rows = list(csv.DictReader(open(LABELS)))
 res, cost, lat, blank = [], 0.0, [], []  # blank = plates with no legible text: any confident answer is invented
 for r in rows:

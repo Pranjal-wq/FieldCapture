@@ -43,3 +43,13 @@ Findings worth the memo:
 - Kotlin and Python gate scores differ on the same image (blur 3885 vs 2439 on a synthetic plate; p95 192 vs 194) because the downscale filters differ. Both sides pass/fail the same way here, but the thresholds are not interchangeable: tune on one and port with a margin. Parity on real frames still unmeasured.
 - Backend has no `--reload`: after editing backend code a stale server kept an old bug alive for hours. Restart it.
 STILL NOT VERIFIED: reconnect watchdog (mock cannot drop the link), real glasses mic, real-frame eval (needs the user's own labelled photos).
+
+## Augmented stress run (2026-12-03): 64 degraded variants of the user's own photos (data/aug, NOT headline numbers)
+`python -m eval.augment` -> `FC_DATA=data/aug python -m eval.run_eval` -> `python -m eval.by_variant`. Truth is copied from the original; a variant's `usable` is a RULE (text legible?), so this set stresses the pipeline but is circular for tuning. Real-set numbers stay separate.
+- Gate vs variants: heavy blur 7/7 caught, very dark 5/5, "far" 5/7, motion smear 4/7. MISSED: 3 motion and 2 far frames, which extracted at 0.16 and 0.32. The gate also cannot see "nothing to read in frame" (sharp photo of a socket, poster, wall: gate ok, `usable` 0).
+- Gate false alarms: dimmed (x0.3) variants all flagged too_dark although extraction on them was as good as on rotated ones (0.64). Same on REAL photos: both low-light plates that Gemini and a human can read (p95 67-82, mean luma 19-30) are rejected. Mean-luma and p95 cutoffs came from 8 frames where the unreadable ones were blur/occlusion, not darkness, so p95 170 over-rejects dim-but-readable. Needs more real low-light photos; `tune_quality.py` now sweeps `highlight_min` too (it was missing and its Kotlin snippet omitted it).
+- Extraction on variants: make 0.77, model 0.32, date 0.29, serial 0.09. Serial and model are near-miss character errors at high confidence (EP-TA50IWE -> EP-TA50UWE / WE / MBE, conf 0.95-0.98). Mean confidence when wrong is 0.36-0.47 vs 0.9 when right, so confidence helps on average but the worst errors are confident.
+- Feeding Gemini 2048 px instead of 1024 px did NOT fix serial on the real set (n=4, noise): resolution is not the cause. `FC_MAXSIDE` env var added to repeat it.
+- rot180 0.58, rot90 0.68: rotation is survivable; one rot180 Lenovo returned the part number as the model.
+- Mild blur (radius 3 at 1600 px) already costs half the accuracy (0.42), so "hold still" matters more than the rule label assumed.
+- Product implication: treat serial (and model) as needs_review unless a human confirms; a QR/barcode read on the label would be the real fix (Lenovo plate has one).

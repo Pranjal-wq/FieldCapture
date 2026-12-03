@@ -3,7 +3,7 @@ The 'cause' column is deliberately left for a human: root causes come from looki
 import collections, csv, json, os
 
 D = os.environ.get("FC_DATA")
-SUF = "_synthetic" if D else ""
+SUF = "_" + os.path.basename(D.rstrip("/\\")) if D else ""
 res = json.load(open(f"eval/results{SUF}.json"))
 labels = {r["file"]: r for r in csv.DictReader(open(f"{D}/labels.csv" if D else "data/labels/labels.csv"))}
 pct = lambda a, n: f"{100 * a / n:.0f}% ({a}/{n})" if n else "-"

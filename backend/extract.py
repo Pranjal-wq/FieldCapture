@@ -18,7 +18,7 @@ PROMPTS = {
 }
 
 
-def _jpeg_b64(path_or_bytes, maxside=1024) -> str:
+def _jpeg_b64(path_or_bytes, maxside=int(os.environ.get("FC_MAXSIDE", 1024))) -> str:
     img = Image.open(io.BytesIO(path_or_bytes) if isinstance(path_or_bytes, bytes) else path_or_bytes).convert("RGB")
     img.thumbnail((maxside, maxside))
     buf = io.BytesIO(); img.save(buf, "JPEG", quality=85)
