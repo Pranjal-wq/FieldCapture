@@ -215,8 +215,12 @@ class FieldCaptureViewModel(app: Application, private val camera: CameraViewMode
   }
 
   private fun assess(b: Bitmap): QualityResult {
-    val s = GRAY_SIDE.toFloat() / maxOf(b.width, b.height)
-    val small = Bitmap.createScaledBitmap(b, (b.width * s).toInt().coerceAtLeast(3), (b.height * s).toInt().coerceAtLeast(3), true)
+    // Halve until within 2x of the target: bilinear at exactly 0.5 is a 2x2 average, like PIL's reduce. A single big step aliases,
+    // inflates the Laplacian variance 3-14x and let a smeared frame (server blur 35) pass with blur 503 on the app.
+    var cur = b
+    while (maxOf(cur.width, cur.height) >= 2 * GRAY_SIDE) cur = Bitmap.createScaledBitmap(cur, cur.width / 2, cur.height / 2, true)
+    val s = GRAY_SIDE.toFloat() / maxOf(cur.width, cur.height)
+    val small = Bitmap.createScaledBitmap(cur, (cur.width * s).toInt().coerceAtLeast(3), (cur.height * s).toInt().coerceAtLeast(3), true)
     val px = IntArray(small.width * small.height).also { small.getPixels(it, 0, small.width, 0, 0, small.width, small.height) }
     val gray = IntArray(px.size) { val c = px[it]; ((299 * (c shr 16 and 255) + 587 * (c shr 8 and 255) + 114 * (c and 255)) / 1000) }
     return QualityGate.assess(gray, small.width, small.height, thresholds)

@@ -61,3 +61,9 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 - Extraction gap: Job 3's wall photo returned only the spoken room/surface (no damage_type / size_sqft) -> no line item. The model answered, the parser kept nothing; it is the same photo that gave "mold, 1.5 sqft" in Job 1, so damage output is not stable run to run. Needs a retry-on-empty or a schema-forced response.
 - Lenovo serial came back as `8SGX21J7553701SG4CT160R` (conf 0.9): serial + a neighbouring code merged and "1" vs "I" style ambiguity; check against `data/labels/labels.csv`.
 - Mock quirk: the live preview is the video, the capture is the still, so the screen can show a different object than the one captured.
+
+## Kotlin/Python gate parity - measured and fixed (2026-12-03)
+- Measured on the same real frames: the app showed blur 11047 / 13526 / 691 / 1732 where the server (PIL) got 2499 / 3646 / 237 / 533, i.e. Kotlin read 3-14x sharper. Cause: one big bilinear downscale (4K -> 320 px) aliases and inflates the Laplacian variance. Consequence: a smeared Lenovo plate that the server scored 35 (below the 120 cutoff) scored 503 on the app and was saved as good.
+- Fix: `FieldCaptureViewModel.assess` now halves repeatedly (a 2x2 average, like PIL) before the final resize. Re-measured on the emulator: the smeared frame now scores 33 on the app (server 35) and the app says "Blurry. Hold still."; the sharp Lenovo scores 2171 (server 2499). Brightness already matched.
+- Remaining difference is ~13% on sharp frames, so thresholds are now comparable between the two, but still tuned on few frames.
+- This closes the "gate miss" on that frame; the other gate findings (far frames, dim-but-readable plates) are unchanged.

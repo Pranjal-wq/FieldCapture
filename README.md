@@ -67,12 +67,12 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 - Verified on emulator and a real phone: pair/session/stream, quality gate with spoken retake, queue -> upload -> extraction -> job record, offline queue drain, pause/resume, end walk.
 - Verified only as logic (unit test): reconnect decisions and backoff. The mock cannot drop the link, so the reconnect is not tested against glasses.
 - Not verified: real glasses, glasses microphone, real ASR error rate, accuracy at benchmark size (14 labelled photos so far, not 40+).
-- Known gate gaps (measured): motion-blurred or far frames can pass (blur 503 passed); dim-but-readable plates are rejected. Thresholds are not retuned until more real photos exist.
+- Gate parity: the app's downscale used to inflate blur scores 3-14x vs the server (a smeared plate passed); fixed and re-measured on the emulator (33 vs 35 on that frame). Known gate gaps: some far frames can pass; dim-but-readable plates are rejected. Thresholds are not retuned until more real photos exist.
 
 ## Known limits
 
 - Android `SpeechRecognizer` plays a start beep each cycle and offline recognition needs the language pack downloaded.
-- Quality thresholds are measured on the first 8 real frames, not the 40-frame set yet (`eval/tune_quality.py` replaces them once that set exists). Blur must be at least 120 and the 95th-percentile brightness at least 170. Mean brightness is a poor darkness check because the phone auto-exposes. Kotlin and Python resize differently, so scores differ (same image: blur 3885 vs 2439).
+- Quality thresholds are measured on the first 8 real frames, not the 40-frame set yet (`eval/tune_quality.py` replaces them once that set exists). Blur must be at least 120 and the 95th-percentile brightness at least 170. Mean brightness is a poor darkness check because the phone auto-exposes. Kotlin and Python now agree within ~15% on sharp frames after the downscale fix.
 - Cleartext HTTP to the laptop is enabled for the demo; use HTTPS for anything real.
 
 ## What I cut, and what two more weeks would add
