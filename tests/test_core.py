@@ -2,7 +2,7 @@ import numpy as np
 from PIL import Image, ImageFilter
 from backend import quality
 from backend.linemap import map_capture
-from backend.extract import note_fields, parse_json
+from backend.extract import clip_date, note_fields, parse_json
 
 
 def _noise(seed=0): return Image.fromarray(np.random.default_rng(seed).integers(0, 255, (400, 300, 3), dtype=np.uint8))
@@ -53,3 +53,8 @@ def test_nameplate_rules():
     assert map_capture(junk)[0]["needs_review"] is True
     empty = {"capture_id": "c", "kind": "nameplate", "fields": f(make=(None, 0), model=(None, 0))}
     assert map_capture(empty) == []
+
+def test_clip_date():
+    f = lambda v: clip_date({"fields": {"manufacture_date": {"value": v, "confidence": .9}}})["fields"]["manufacture_date"]["value"]
+    assert f("2017-07-10") == "2017-07" and f("2024-12") == "2024-12" and f("2013") == "2013" and f(None) is None
+    assert clip_date({"fields": {}}) == {"fields": {}}

@@ -33,12 +33,20 @@ def parse_json(text: str) -> dict:
     except json.JSONDecodeError: return {}  # unreadable answer = no fields (needs_review downstream), never a 500 that wedges the app's queue
 
 
+def clip_date(out: dict) -> dict:
+    """Spec is YYYY-MM|YYYY; the model sometimes keeps the day printed on the plate (2017-07-10). Clip it so the format is stable."""
+    d = (out.get("fields", {}).get("manufacture_date") or {})
+    if isinstance(d.get("value"), str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", d["value"]): d["value"] = d["value"][:7]
+    return out
+
+
 def extract(kind: str, image, ctx: dict, client=None, tries: int = 4) -> dict:
     """Retries transient 429/503 with backoff (free tier sheds load); other errors raise so the app's queue retries later."""
     import time
     for i in range(tries):
         try:
-            return _extract(kind, image, ctx, client)
+            out = _extract(kind, image, ctx, client)
+            return clip_date(out) if kind == "nameplate" else out
         except Exception as e:
             transient = any(c in str(e) for c in ("429", "503", "UNAVAILABLE", "RESOURCE_EXHAUSTED", "overloaded"))
             if not transient or i == tries - 1: raise
