@@ -67,3 +67,9 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 - Fix: `FieldCaptureViewModel.assess` now halves repeatedly (a 2x2 average, like PIL) before the final resize. Re-measured on the emulator: the smeared frame now scores 33 on the app (server 35) and the app says "Blurry. Hold still."; the sharp Lenovo scores 2171 (server 2499). Brightness already matched.
 - Remaining difference is ~13% on sharp frames, so thresholds are now comparable between the two, but still tuned on few frames.
 - This closes the "gate miss" on that frame; the other gate findings (far frames, dim-but-readable plates) are unchanged.
+
+## Final regression run (2026-12-03, fresh emulator boot, after the gate and extraction fixes)
+- Fresh `git clone` -> `build-android.ps1 testDebugUnitTest assembleDebug`: BUILD SUCCESSFUL, Kotlin unit tests pass; Python `pytest tests`: 11 passed.
+- Emulator after a reboot, Mock Device Kit re-set up from scratch: nameplate saved (app blur 2171 / bright 219, server 2499), serial flagged `needs_review: true` in the record, note saved, PAUSE -> note while paused saved and uploaded -> RESUME restored "Listening", backend killed -> note saved, queue 1, visible upload error -> backend restarted -> queue drained to 0 by itself, END WALK. Record: 1 nameplate + 3 notes, 2 line items (`APPL-INSPECT-EA` ok, `SUBFLR-RR-SF` qty null needs_review).
+- Note: the emulator froze once on a Google splash screen mid-session; a reboot fixed it. It cost the mock state (re-enable, re-pair) as documented.
+- Still NOT tested: reconnect on real glasses, glasses mic, real voice error rate, benchmark-size eval.
