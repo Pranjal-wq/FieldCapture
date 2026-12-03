@@ -21,9 +21,9 @@
   "file": "np_lenovo_adapter.jpg",
   "field": "serial",
   "lighting": "normal",
-  "pred": "8SGX21J75537D1SG4CT160R",
+  "pred": "8SGX21J7553701SG4CT160R",
   "truth": "8SGX21J75537D1SG",
-  "conf": 0.9,
+  "conf": 0.85,
   "ok": false
  },
  {
@@ -41,7 +41,7 @@
   "lighting": "normal",
   "pred": "Samsung",
   "truth": "Samsung",
-  "conf": 0.95,
+  "conf": 0.99,
   "ok": true
  },
  {
@@ -50,7 +50,7 @@
   "lighting": "normal",
   "pred": "EP-TA50IWE",
   "truth": "EP-TA50IWE",
-  "conf": 0.9,
+  "conf": 0.95,
   "ok": true
  },
  {
@@ -59,7 +59,7 @@
   "lighting": "normal",
   "pred": "SC1J710SS/A-E",
   "truth": "SC1J7105S/A-E",
-  "conf": 0.85,
+  "conf": 0.9,
   "ok": false
  },
  {
@@ -67,9 +67,9 @@
   "field": "manufacture_date",
   "lighting": "normal",
   "pred": "2017-07",
-  "truth": "2017-07-10",
+  "truth": "2017-07",
   "conf": 0.9,
-  "ok": false
+  "ok": true
  },
  {
   "file": "dm_tile_grout.jpg",
@@ -77,16 +77,16 @@
   "lighting": "normal",
   "pred": "wall",
   "truth": "wall",
-  "conf": 0.5,
+  "conf": 0.9,
   "ok": true
  },
  {
   "file": "dm_wall_window_stain.jpg",
   "field": "surface",
   "lighting": "normal",
-  "pred": null,
+  "pred": "ceiling",
   "truth": "wall",
-  "conf": 0,
+  "conf": 0.8,
   "ok": false
  },
  {
@@ -129,9 +129,9 @@
   "file": "np_lenovo_adapter_low.jpg",
   "field": "serial",
   "lighting": "low",
-  "pred": "8SSGX21J75537D1SG",
+  "pred": "8SSGX21J7553701SG",
   "truth": "8SGX21J75537D1SG",
-  "conf": 0.9,
+  "conf": 0.95,
   "ok": false
  },
  {
@@ -140,7 +140,7 @@
   "lighting": "low",
   "pred": "2024-12",
   "truth": "2024-12",
-  "conf": 0.9,
+  "conf": 0.95,
   "ok": true
  },
  {
@@ -165,18 +165,216 @@
   "file": "np_samsung_charger_low.jpg",
   "field": "serial",
   "lighting": "low",
-  "pred": "SC1J7105S/A-E",
+  "pred": "SC1J710SS/A-E",
   "truth": "SC1J7105S/A-E",
-  "conf": 0.9,
-  "ok": true
+  "conf": 0.85,
+  "ok": false
  },
  {
   "file": "np_samsung_charger_low.jpg",
   "field": "manufacture_date",
   "lighting": "low",
   "pred": "2017-07",
-  "truth": "2017-07-10",
+  "truth": "2017-07",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "np_bella_vending.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "Bella",
+  "truth": "Bella",
+  "conf": 0.99,
+  "ok": true
+ },
+ {
+  "file": "np_bella_vending.jpg",
+  "field": "model",
+  "lighting": "normal",
+  "pred": "M25",
+  "truth": "M25",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "np_crompton_fan_low.jpg",
+  "field": "make",
+  "lighting": "low",
+  "pred": "Crompton",
+  "truth": "Crompton",
+  "conf": 0.99,
+  "ok": true
+ },
+ {
+  "file": "np_lenovo_ideapad_sticker.jpg",
+  "field": "model",
+  "lighting": "normal",
+  "pred": "Ideapad Slim 3",
+  "truth": "IdeaPad Slim 3i",
+  "conf": 0.95,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_2.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "Samsung",
+  "truth": "Samsung",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "np_samsung_charger_2.jpg",
+  "field": "model",
+  "lighting": "normal",
+  "pred": "EP-TA50IWE",
+  "truth": "EP-TA50IWE",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "np_samsung_charger_2.jpg",
+  "field": "serial",
+  "lighting": "normal",
+  "pred": "SC1J710SS/A-E",
+  "truth": "SC1J7105S/A-E",
   "conf": 0.9,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_2.jpg",
+  "field": "manufacture_date",
+  "lighting": "normal",
+  "pred": "2017-07",
+  "truth": "2017-07",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "dm_sink_rim.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "other",
+  "conf": 0.8,
+  "ok": false
+ },
+ {
+  "file": "dm_sink_rim.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "crack",
+  "truth": "crack",
+  "conf": 0.85,
+  "ok": true
+ },
+ {
+  "file": "dm_sink_pipe.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "other",
+  "conf": 0.99,
+  "ok": false
+ },
+ {
+  "file": "dm_sink_pipe.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "water stain",
+  "truth": "water stain",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "dm_wall_dark_a.jpg",
+  "field": "surface",
+  "lighting": "low",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "dm_wall_dark_a.jpg",
+  "field": "damage_type",
+  "lighting": "low",
+  "pred": "water stain",
+  "truth": "mold",
+  "conf": 0.7,
+  "ok": false
+ },
+ {
+  "file": "dm_wall_dark_b.jpg",
+  "field": "surface",
+  "lighting": "low",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.8,
+  "ok": true
+ },
+ {
+  "file": "dm_wall_dark_b.jpg",
+  "field": "damage_type",
+  "lighting": "low",
+  "pred": "mold",
+  "truth": "mold",
+  "conf": 0.8,
+  "ok": true
+ },
+ {
+  "file": "dm_door_frame.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "dm_door_frame.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "water stain",
+  "truth": "none",
+  "conf": 0.8,
+  "ok": false
+ },
+ {
+  "file": "dm_cabinet_drain.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "floor",
+  "conf": 0.6,
+  "ok": false
+ },
+ {
+  "file": "dm_cabinet_drain.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "none",
+  "truth": "none",
+  "conf": 0.7,
+  "ok": true
+ },
+ {
+  "file": "dm_shower_corner.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "dm_shower_corner.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "water stain",
+  "truth": "none",
+  "conf": 0.6,
   "ok": false
  }
 ]

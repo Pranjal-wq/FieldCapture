@@ -25,6 +25,7 @@ SUFFIX = "_" + os.path.basename(D.rstrip("/\\")) if D else ""  # smoke/aug/exter
 rows = list(csv.DictReader(open(LABELS)))
 res, cost, lat, blank = [], 0.0, [], []  # blank = plates with no legible text: any confident answer is invented
 for r in rows:
+    time.sleep(float(os.environ.get("FC_EVAL_SLEEP", 0)))  # free tier is 15 requests/min: set 5 to stay under it
     t0 = time.time()
     out = ex.extract(r["kind"], f"{RAW}/{r['file']}", {"room": r.get("room") or "unknown", "surface": "unknown"})
     lat.append(time.time() - t0); cost += out["usage"]["in"] * PRICE["in"] + out["usage"]["out"] * PRICE["out"]
