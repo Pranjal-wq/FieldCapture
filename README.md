@@ -58,7 +58,7 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 ## Results so far (details: `eval/REPORT.md`, `STATUS.md`, `docs/RESEARCH_MEMO.md`)
 
 - Sample job records from emulator walks with my own photos: `samples/` (3 jobs; one shows "Too dark" -> retake -> saved).
-- Eval on **14 own photos** (small; smoke test, not the 40-frame benchmark): make 100% (6), model 100% (4), date 100% (4), **serial 25% (1/4) at conf ~0.9**, 3 of 6 no-plate frames got invented text. Labels are my drafts, pending user verification.
+- Eval on **25 own photos** (still small, smoke test): make 100% (9), date 100% (5), model 86% (7), **serial 0% (0/5) at conf ~0.9**, damage_type 57% (7), surface 56% (9; partly label ambiguity); 3 of 6 no-plate frames got invented text. Labels are my drafts, size_sqft unmeasured, pending user verification.
 - Consequences built in: serial is always `needs_review`; an unreadable answer yields no priced item; an empty model answer is retried once.
 - Separate stress set (64 degraded variants of my photos, NOT counted as real) and 5 external screenshots: see STATUS.md.
 
@@ -66,7 +66,7 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 
 - Verified on emulator and a real phone: pair/session/stream, quality gate with spoken retake, queue -> upload -> extraction -> job record, offline queue drain, pause/resume, end walk.
 - Verified only as logic (unit test): reconnect decisions and backoff. The mock cannot drop the link, so the reconnect is not tested against glasses.
-- Not verified: real glasses, glasses microphone, real ASR error rate, accuracy at benchmark size (14 labelled photos so far, not 40+).
+- Not verified: real glasses, glasses microphone, real ASR error rate, accuracy at benchmark size (25 labelled photos so far, not 40+).
 - Gate parity: the app's downscale used to inflate blur scores 3-14x vs the server (a smeared plate passed); fixed and re-measured on the emulator (33 vs 35 on that frame). Known gate gaps: some far frames can pass; dim-but-readable plates are rejected. Thresholds are not retuned until more real photos exist.
 
 ## Known limits
