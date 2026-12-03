@@ -11,7 +11,7 @@ eval/*_synthetic.json
 eval/REPORT_synthetic.md
 
 data/video/
-data/raw/
+data/_orig_full/
 data/external/
 data/aug/
 eval/*_aug.json
