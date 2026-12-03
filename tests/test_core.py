@@ -31,6 +31,9 @@ def test_linemap_wall_stain_and_no_size():
 def test_note_and_json():
     assert "soft_material" in note_fields("subfloor soft by the cabinet")["tags"]["value"]
     assert parse_json('x ```{"a":1}``` y') == {"a": 1}
+    assert parse_json('{"a":1}\n{"b":2}') == {"a": 1}  # real model output: two objects
+    assert parse_json('{"a":1} trailing {note}') == {"a": 1}
+    assert parse_json('{"a":1') == {} and parse_json("none") == {}
 
 
 def test_low_confidence_and_note_need_review():

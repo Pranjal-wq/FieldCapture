@@ -26,8 +26,11 @@ def _jpeg_b64(path_or_bytes, maxside=1024) -> str:
 
 
 def parse_json(text: str) -> dict:
-    m = re.search(r"\{.*\}", text, re.S)
-    return json.loads(m.group(0)) if m else {}
+    # first JSON object only: the greedy regex swallowed trailing text/second object and crashed on a real low-light frame
+    i = text.find("{")
+    if i < 0: return {}
+    try: return json.JSONDecoder().raw_decode(text[i:])[0]
+    except json.JSONDecodeError: return {}  # unreadable answer = no fields (needs_review downstream), never a 500 that wedges the app's queue
 
 
 def extract(kind: str, image, ctx: dict, client=None, tries: int = 4) -> dict:
