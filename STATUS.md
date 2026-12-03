@@ -73,3 +73,6 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 - Emulator after a reboot, Mock Device Kit re-set up from scratch: nameplate saved (app blur 2171 / bright 219, server 2499), serial flagged `needs_review: true` in the record, note saved, PAUSE -> note while paused saved and uploaded -> RESUME restored "Listening", backend killed -> note saved, queue 1, visible upload error -> backend restarted -> queue drained to 0 by itself, END WALK. Record: 1 nameplate + 3 notes, 2 line items (`APPL-INSPECT-EA` ok, `SUBFLR-RR-SF` qty null needs_review).
 - Note: the emulator froze once on a Google splash screen mid-session; a reboot fixed it. It cost the mock state (re-enable, re-pair) as documented.
 - Still NOT tested: reconnect on real glasses, glasses mic, real voice error rate, benchmark-size eval.
+
+## 40-photo eval (final)
+15 more own photos labelled (48.jpg dropped, byte-identical to 47). Eval rerun: make 88%, date 100%, model 70%, serial 14% (1/7), damage_type 67%, surface 64%. Quality gate disagrees with my `usable` label on 19/40 (conservative in low light); not retuned, needs verified labels. Details in eval/REPORT.md. Tests: 11 pass.
