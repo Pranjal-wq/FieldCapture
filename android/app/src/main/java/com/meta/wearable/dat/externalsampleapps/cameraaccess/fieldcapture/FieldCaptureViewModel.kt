@@ -43,6 +43,19 @@ data class FieldUiState(
     val uploadError: String? = null,
 )
 
+enum class Recovery { UP, RECONNECT, RESTREAM, WAIT }
+
+/** What the watchdog does for one observed connection state. Pure so it is unit-tested without glasses. */
+fun recoveryAction(streaming: Boolean, state: DeviceSessionState, sessionActive: Boolean, hasStream: Boolean, busy: Boolean) = when {
+  streaming -> Recovery.UP
+  state == DeviceSessionState.STOPPED || state == DeviceSessionState.IDLE -> Recovery.RECONNECT
+  sessionActive && !hasStream && !busy -> Recovery.RESTREAM
+  else -> Recovery.WAIT // STARTING/STOPPING/PAUSED or mid-operation: do nothing, look again next second
+}
+
+/** 1s, 2s, 4s, 8s, 15s cap. */
+fun backoffMs(attempt: Int) = (1000L shl attempt.coerceIn(0, 4)).coerceAtMost(15_000L)
+
 /**
  * The FieldCapture loop: voice -> frame -> quality gate -> (retake | queue) -> upload.
  * Glasses connection is owned by [CameraViewModel]; this class only watches it and heals it.
@@ -131,17 +144,20 @@ class FieldCaptureViewModel(app: Application, private val camera: CameraViewMode
       val s = camera.uiState.value
       if (_ui.value.paused) continue
       val up = s.isStreaming
-      if (up) {
-        if (!wasUp) { speaker.say("Glasses ready"); _ui.update { it.copy(reconnecting = false, message = "Listening") } }
-        attempt = 0
-      } else if (s.sessionState == DeviceSessionState.STOPPED || s.sessionState == DeviceSessionState.IDLE) {
-        if (wasUp) speaker.say("Glasses disconnected. Reconnecting.")
-        _ui.update { it.copy(reconnecting = true, message = "Glasses lost. Reconnecting (try ${attempt + 1})…") }
-        delay((1000L shl attempt.coerceAtMost(4)).coerceAtMost(15_000L))
-        attempt++
-        if (!userEnding && !camera.uiState.value.hasSession) camera.startSession()
-      } else if (s.isSessionActive && !s.hasStream && !s.isBusy) {
-        camera.startStreaming()
+      when (recoveryAction(up, s.sessionState, s.isSessionActive, s.hasStream, s.isBusy)) {
+        Recovery.UP -> {
+          if (!wasUp) { speaker.say("Glasses ready"); _ui.update { it.copy(reconnecting = false, message = "Listening") } }
+          attempt = 0
+        }
+        Recovery.RECONNECT -> {
+          if (wasUp) speaker.say("Glasses disconnected. Reconnecting.")
+          _ui.update { it.copy(reconnecting = true, message = "Glasses lost. Reconnecting (try ${attempt + 1})…") }
+          delay(backoffMs(attempt))
+          attempt++
+          if (!userEnding && !camera.uiState.value.hasSession) camera.startSession()
+        }
+        Recovery.RESTREAM -> camera.startStreaming()
+        Recovery.WAIT -> {}
       }
       wasUp = up
     }

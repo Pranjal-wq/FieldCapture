@@ -1,5 +1,6 @@
 package com.meta.wearable.dat.externalsampleapps.cameraaccess.fieldcapture
 
+import com.meta.wearable.dat.core.session.DeviceSessionState as S
 import java.nio.file.Files
 import kotlin.test.Test
 import kotlin.test.assertContains
@@ -34,6 +35,22 @@ class FieldCaptureTest {
     // phone auto-exposure keeps the mean near 90, but nothing in the frame is actually bright
     val dim = java.util.Random(2)
     assertEquals("too_dark", QualityGate.assess(IntArray(w * h) { 80 + dim.nextInt(30) }, w, h).reasons.first())
+  }
+
+  @Test
+  fun watchdogDecisions() {
+    fun a(streaming: Boolean = false, st: S, active: Boolean = false, hasStream: Boolean = false, busy: Boolean = false) =
+        recoveryAction(streaming, st, active, hasStream, busy)
+    assertEquals(Recovery.UP, a(streaming = true, st = S.STARTED, active = true, hasStream = true))
+    // link dropped: SDK has no disconnect event, the session just ends -> rebuild it
+    assertEquals(Recovery.RECONNECT, a(st = S.STOPPED))
+    assertEquals(Recovery.RECONNECT, a(st = S.IDLE))
+    // session alive but stream missing (e.g. after resume) -> reopen stream, but not while busy
+    assertEquals(Recovery.RESTREAM, a(st = S.STARTED, active = true))
+    assertEquals(Recovery.WAIT, a(st = S.STARTED, active = true, busy = true))
+    // transitional states: never fight the SDK
+    for (st in listOf(S.STARTING, S.STOPPING, S.PAUSED)) assertEquals(Recovery.WAIT, a(st = st))
+    assertEquals(listOf(1000L, 2000L, 4000L, 8000L, 15000L, 15000L), (0..5).map { backoffMs(it) })
   }
 
   @Test
