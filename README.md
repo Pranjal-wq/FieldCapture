@@ -21,7 +21,7 @@ JSON job record with evidence, per-field confidence and draft line items.
                           |  flush: network callback + every 10 s + after each capture
                           v
         Uploader --HTTP multipart--> backend/app.py (FastAPI)
-                                       quality.py re-check -> extract.py (Claude vision) -> linemap.py (deterministic pricing)
+                                       quality.py re-check -> extract.py (Gemini vision; Claude via FC_PROVIDER) -> linemap.py (deterministic pricing)
                                        -> jobs/<job_id>.json   (schema/job_record.schema.json)
 ```
 
@@ -48,11 +48,29 @@ JSON job record with evidence, per-field confidence and draft line items.
   max 2 retake prompts then the best frame is saved flagged low-quality (never block the tech), notes work with no camera at all,
   uploads never block capture.
 
-## Known limits (so far)
+## Run it with no phone (emulator)
+
+Whole loop works on an Android emulator: `adb reverse tcp:8000 tcp:<backend port>`, install, open the Mock Device Kit sheet
+(bug button), Enable, Pair, Power/Donned on, camera source "Video file" (H.265, `tools/to_hevc.ps1`) **and** "Select image"
+(the mock's `capturePhoto()` uses the chosen still, not the video). START WALK, then type commands in the debug box.
+Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
+
+## What is and is not verified
+
+- Verified on emulator and a real phone: pair/session/stream, quality gate with spoken retake, queue -> upload -> extraction -> job record, offline queue drain, pause/resume, end walk.
+- Verified only as logic (unit test): reconnect decisions and backoff. The mock cannot drop the link, so the reconnect is not tested against glasses.
+- Not verified: real glasses, glasses microphone, real ASR error rate, accuracy on a real nameplate set (eval pending).
+
+## Known limits
 
 - Android `SpeechRecognizer` plays a start beep each cycle and offline recognition needs the language pack downloaded.
-- Quality thresholds are measured on the first 8 real frames, not the 40-frame set yet (`eval/tune_quality.py` still replaces them once that set exists). Blur must be at least 120 and the 95th-percentile brightness at least 170. Mean brightness is a poor darkness check because the phone auto-exposes. Kotlin and Python resize differently, so scores differ slightly.
-- Not yet verified on a phone: Mock Device Kit feed, session reconnect, speech. See STATUS.md.
+- Quality thresholds are measured on the first 8 real frames, not the 40-frame set yet (`eval/tune_quality.py` replaces them once that set exists). Blur must be at least 120 and the 95th-percentile brightness at least 170. Mean brightness is a poor darkness check because the phone auto-exposes. Kotlin and Python resize differently, so scores differ (same image: blur 3885 vs 2439).
+- Cleartext HTTP to the laptop is enabled for the demo; use HTTPS for anything real.
+
+## What I cut, and what two more weeks would add
+
+Cut: iOS, glasses-mic voice, a review UI for `needs_review` items, accounts and auth, multi-job sync, a pricing source beyond the 13-code catalog.
+Next, in order: (1) real-glasses test of reconnect and mic; (2) the 40-frame labelled eval and threshold tuning on it; (3) HTTPS and an auth token; (4) a small web view for the back office to confirm low-confidence items; (5) per-surface damage sizing with a reference object in frame instead of the model guessing square feet (size confidence is 0.2 today for exactly this reason).
 
 ## Tools used
 
