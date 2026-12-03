@@ -50,7 +50,7 @@
   "lighting": "normal",
   "pred": "EP-TA50IWE",
   "truth": "EP-TA50IWE",
-  "conf": 0.95,
+  "conf": 0.99,
   "ok": true
  },
  {
@@ -59,7 +59,7 @@
   "lighting": "normal",
   "pred": "SC1J710SS/A-E",
   "truth": "SC1J7105S/A-E",
-  "conf": 0.9,
+  "conf": 0.95,
   "ok": false
  },
  {
@@ -68,7 +68,7 @@
   "lighting": "normal",
   "pred": "2017-07",
   "truth": "2017-07",
-  "conf": 0.9,
+  "conf": 0.95,
   "ok": true
  },
  {
@@ -86,7 +86,7 @@
   "lighting": "normal",
   "pred": "ceiling",
   "truth": "wall",
-  "conf": 0.8,
+  "conf": 0.9,
   "ok": false
  },
  {
@@ -131,14 +131,14 @@
   "lighting": "low",
   "pred": "8SSGX21J7553701SG",
   "truth": "8SGX21J75537D1SG",
-  "conf": 0.95,
+  "conf": 0.9,
   "ok": false
  },
  {
   "file": "np_lenovo_adapter_low.jpg",
   "field": "manufacture_date",
   "lighting": "low",
-  "pred": "2024-12",
+  "pred": "2024.12",
   "truth": "2024-12",
   "conf": 0.95,
   "ok": true
@@ -165,10 +165,10 @@
   "file": "np_samsung_charger_low.jpg",
   "field": "serial",
   "lighting": "low",
-  "pred": "SC1J710SS/A-E",
+  "pred": "SC1J7105S/A-E",
   "truth": "SC1J7105S/A-E",
-  "conf": 0.85,
-  "ok": false
+  "conf": 0.9,
+  "ok": true
  },
  {
   "file": "np_samsung_charger_low.jpg",
@@ -210,7 +210,7 @@
   "file": "np_lenovo_ideapad_sticker.jpg",
   "field": "model",
   "lighting": "normal",
-  "pred": "Ideapad Slim 3",
+  "pred": "IdeaPad Slim 3",
   "truth": "IdeaPad Slim 3i",
   "conf": 0.95,
   "ok": false
@@ -230,7 +230,7 @@
   "lighting": "normal",
   "pred": "EP-TA50IWE",
   "truth": "EP-TA50IWE",
-  "conf": 0.95,
+  "conf": 0.9,
   "ok": true
  },
  {
@@ -275,7 +275,7 @@
   "lighting": "normal",
   "pred": "wall",
   "truth": "other",
-  "conf": 0.99,
+  "conf": 0.9,
   "ok": false
  },
  {
@@ -284,7 +284,7 @@
   "lighting": "normal",
   "pred": "water stain",
   "truth": "water stain",
-  "conf": 0.9,
+  "conf": 0.6,
   "ok": true
  },
  {
@@ -302,7 +302,7 @@
   "lighting": "low",
   "pred": "water stain",
   "truth": "mold",
-  "conf": 0.7,
+  "conf": 0.8,
   "ok": false
  },
  {
@@ -311,7 +311,7 @@
   "lighting": "low",
   "pred": "wall",
   "truth": "wall",
-  "conf": 0.8,
+  "conf": 0.9,
   "ok": true
  },
  {
@@ -338,7 +338,7 @@
   "lighting": "normal",
   "pred": "water stain",
   "truth": "none",
-  "conf": 0.8,
+  "conf": 0.85,
   "ok": false
  },
  {
@@ -347,7 +347,7 @@
   "lighting": "normal",
   "pred": "wall",
   "truth": "floor",
-  "conf": 0.6,
+  "conf": 0.8,
   "ok": false
  },
  {
@@ -356,7 +356,7 @@
   "lighting": "normal",
   "pred": "none",
   "truth": "none",
-  "conf": 0.7,
+  "conf": 0.75,
   "ok": true
  },
  {
@@ -374,7 +374,187 @@
   "lighting": "normal",
   "pred": "water stain",
   "truth": "none",
+  "conf": 0.7,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_3.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "Samsung",
+  "truth": "Samsung",
+  "conf": 0.95,
+  "ok": true
+ },
+ {
+  "file": "np_samsung_charger_3.jpg",
+  "field": "model",
+  "lighting": "normal",
+  "pred": "EP-TA50WE",
+  "truth": "EP-TA50IWE",
+  "conf": 0.8,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_3.jpg",
+  "field": "serial",
+  "lighting": "normal",
+  "pred": null,
+  "truth": "SC1J7105S/A-E",
+  "conf": 0,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_3.jpg",
+  "field": "manufacture_date",
+  "lighting": "normal",
+  "pred": "2017-07",
+  "truth": "2017-07",
+  "conf": 0.7,
+  "ok": true
+ },
+ {
+  "file": "dm_baseboard_corner.jpg",
+  "field": "surface",
+  "lighting": "normal",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "dm_baseboard_corner.jpg",
+  "field": "damage_type",
+  "lighting": "normal",
+  "pred": "peeling paint",
+  "truth": "peeling paint",
+  "conf": 0.85,
+  "ok": true
+ },
+ {
+  "file": "np_samsung_charger_low2.jpg",
+  "field": "make",
+  "lighting": "low",
+  "pred": "Samsung",
+  "truth": "Samsung",
+  "conf": 0.8,
+  "ok": true
+ },
+ {
+  "file": "np_samsung_charger_low2.jpg",
+  "field": "model",
+  "lighting": "low",
+  "pred": "EP-TA20",
+  "truth": "EP-TA50IWE",
+  "conf": 0.7,
+  "ok": false
+ },
+ {
+  "file": "np_samsung_charger_low2.jpg",
+  "field": "serial",
+  "lighting": "low",
+  "pred": "SC1J710SS/A-E",
+  "truth": "SC1J7105S/A-E",
   "conf": 0.6,
   "ok": false
+ },
+ {
+  "file": "np_samsung_charger_low2.jpg",
+  "field": "manufacture_date",
+  "lighting": "low",
+  "pred": "2017-07",
+  "truth": "2017-07",
+  "conf": 0.9,
+  "ok": true
+ },
+ {
+  "file": "np_lenovo_logo_low.jpg",
+  "field": "make",
+  "lighting": "low",
+  "pred": "Lenovo",
+  "truth": "Lenovo",
+  "conf": 0.99,
+  "ok": true
+ },
+ {
+  "file": "np_lenovo_logo_tilt.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "Lenovo",
+  "truth": "Lenovo",
+  "conf": 1.0,
+  "ok": true
+ },
+ {
+  "file": "dm_wall_dark_c.jpg",
+  "field": "surface",
+  "lighting": "low",
+  "pred": "wall",
+  "truth": "wall",
+  "conf": 0.7,
+  "ok": true
+ },
+ {
+  "file": "dm_wall_dark_c.jpg",
+  "field": "damage_type",
+  "lighting": "low",
+  "pred": "none",
+  "truth": "none",
+  "conf": 0.6,
+  "ok": true
+ },
+ {
+  "file": "np_joyo_low.jpg",
+  "field": "make",
+  "lighting": "low",
+  "pred": null,
+  "truth": "Joyo",
+  "conf": 0,
+  "ok": false
+ },
+ {
+  "file": "np_pillow_label_low.jpg",
+  "field": "make",
+  "lighting": "low",
+  "pred": "Monte Carlo",
+  "truth": "Monte Carlo",
+  "conf": 0.85,
+  "ok": false
+ },
+ {
+  "file": "np_pillow_label_low.jpg",
+  "field": "model",
+  "lighting": "low",
+  "pred": "Daily Comfort",
+  "truth": "Daily Comfort",
+  "conf": 0.8,
+  "ok": true
+ },
+ {
+  "file": "np_pillow_label_low.jpg",
+  "field": "manufacture_date",
+  "lighting": "low",
+  "pred": "2026-06",
+  "truth": "2026-06",
+  "conf": 0.8,
+  "ok": true
+ },
+ {
+  "file": "np_lenovo_lid.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "Lenovo",
+  "truth": "Lenovo",
+  "conf": 0.99,
+  "ok": true
+ },
+ {
+  "file": "np_joyo_tilt.jpg",
+  "field": "make",
+  "lighting": "normal",
+  "pred": "JOYO",
+  "truth": "Joyo",
+  "conf": 0.99,
+  "ok": true
  }
 ]

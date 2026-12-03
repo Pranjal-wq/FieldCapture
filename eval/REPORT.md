@@ -1,17 +1,17 @@
 # Eval report
 
-Frames: 25  | nameplates: 16  | low-light: 6
+Frames: 40  | nameplates: 29  | low-light: 13
 
 ## Accuracy per field
 
 | field | all | normal light | low light | usable frames only |
 |---|---|---|---|---|
-| damage_type | 57% (4/7) | 60% (3/5) | 50% (1/2) | 57% (4/7) |
-| make | 100% (9/9) | 100% (6/6) | 100% (3/3) | 100% (8/8) |
-| manufacture_date | 100% (5/5) | 100% (3/3) | 100% (2/2) | 100% (5/5) |
-| model | 86% (6/7) | 80% (4/5) | 100% (2/2) | 86% (6/7) |
-| serial | 0% (0/5) | 0% (0/3) | 0% (0/2) | 0% (0/5) |
-| surface | 56% (5/9) | 43% (3/7) | 100% (2/2) | 56% (5/9) |
+| damage_type | 67% (6/9) | 67% (4/6) | 67% (2/3) | 67% (6/9) |
+| make | 88% (15/17) | 100% (10/10) | 71% (5/7) | 88% (14/16) |
+| manufacture_date | 100% (8/8) | 100% (4/4) | 100% (4/4) | 100% (8/8) |
+| model | 70% (7/10) | 67% (4/6) | 75% (3/4) | 70% (7/10) |
+| serial | 14% (1/7) | 0% (0/4) | 33% (1/3) | 14% (1/7) |
+| surface | 64% (7/11) | 50% (4/8) | 100% (3/3) | 64% (7/11) |
 
 ## Confidence calibration
 
@@ -19,27 +19,27 @@ Do scores drop when the answer is wrong? Mean confidence, right vs wrong, and ac
 
 | confidence bin | n | accuracy |
 |---|---|---|
-| 0.00-0.50 | 0 | - |
-| 0.50-0.80 | 4 | 25% (1/4) |
-| 0.80-0.95 | 16 | 56% (9/16) |
-| 0.95-1.00 | 22 | 86% (19/22) |
+| 0.00-0.50 | 2 | 0% (0/2) |
+| 0.50-0.80 | 8 | 62% (5/8) |
+| 0.80-0.95 | 26 | 58% (15/26) |
+| 0.95-1.00 | 26 | 92% (24/26) |
 
-Mean confidence when right: 0.93; when wrong: 0.82
+Mean confidence when right: 0.90; when wrong: 0.74
 
 ## Five worst failures (wrong, highest confidence)
 
 | frame | field | predicted | truth | conf | cause (fill in by hand) |
 |---|---|---|---|---|---|
-| dm_sink_pipe.jpg | surface | wall | other | 0.99 | Label ambiguity, not a model fault: a drain pipe under a basin is neither wall nor floor; my label `other`, model `wall` at 0.99. The surface vocabulary has no value for fixtures/pipes. |
-| np_lenovo_adapter_low.jpg | serial | 8SSGX21J7553701SG | 8SGX21J75537D1SG | 0.95 | Low light: an extra S inserted and 0/D confusion at 0.95. Confidence does not drop on serials. |
-| np_lenovo_ideapad_sticker.jpg | model | Ideapad Slim 3 | IdeaPad Slim 3i | 0.95 | Trailing `i` dropped (`Slim 3` vs `Slim 3i`). Also a feature sticker, not a real nameplate, so the 'model' is arguable. |
-| np_samsung_charger.jpg | serial | SC1J710SS/A-E | SC1J7105S/A-E | 0.90 | `SC1J710SS` vs label `SC1J7105S`: 5/S swap. The label may be the wrong one (5/S is ambiguous even to me): user to verify on the physical charger. |
-| np_samsung_charger_2.jpg | serial | SC1J710SS/A-E | SC1J7105S/A-E | 0.90 | Same serial, same answer from a second angle (`SC1J710SS`): consistent, so the label is the more likely error. Needs the physical charger. |
+| np_samsung_charger.jpg | serial | SC1J710SS/A-E | SC1J7105S/A-E | 0.95 | 5/S swap. Label may be the wrong one (5/S ambiguous even to me); needs the physical charger. |
+| np_lenovo_ideapad_sticker.jpg | model | IdeaPad Slim 3 | IdeaPad Slim 3i | 0.95 | Trailing `i` dropped. Also a feature sticker, not a real nameplate. |
+| dm_wall_window_stain.jpg | surface | ceiling | wall | 0.90 | Stain sits where wall meets ceiling; label vs model is arguable, not a clear model fault. |
+| np_lenovo_adapter_low.jpg | serial | 8SSGX21J7553701SG | 8SGX21J75537D1SG | 0.90 | Low light: extra S and 0/D confusion; confidence stays high on serials. |
+| np_samsung_charger_2.jpg | serial | SC1J710SS/A-E | SC1J7105S/A-E | 0.90 | Same answer as the first Samsung frame from another angle, so the label is the likelier error. |
 
 ## Reading this report honestly
-- Frames: 25 of my own photos (brief asks for 40+): 9 nameplates incl. 3 low-light, 9 damage incl. 2 low-light (most are `none`/non-water cases, which tests false positives), 6 negatives (no legible plate). Per-field n is 5-9, so one miss moves a figure 11-20 points. Smoke test, not a benchmark.
-- Labels were drafted by me and are NOT verified by the user. Damage `size_sqft` is blank everywhere (no tape measure), so size accuracy is unmeasured; only surface and damage_type are scored. The Samsung serial label is probably what is wrong, not the model.
-- Headline: make 100% (9), manufacture_date 100% (5), model 86% (6/7), serial 0% (0/5) always at 0.88-0.95 confidence. damage_type 57% (4/7), surface 56% (5/9), several misses being label ambiguity (pipe = `other` vs `wall`).
-- Invented text: 3 of 6 no-plate frames returned a confident field (heater label: model/serial/date; socket frames: a make). Serial is always flagged `needs_review` in the record because of this.
-- Not included: photos of other people's vehicle plates and a street scene with a person (brief rule: no unpermitted subjects), and 3 product packaging labels (not appliance plates).
-- Quality gate and augmented stress results (64 variants, reported separately, not counted as real photos) are in STATUS.md.
+- 40 own photos (29 nameplate frames, 13 low-light). Per-field n is 7-17, so one miss moves a figure 6-14 points. Better than the earlier 25, still not a benchmark.
+- Labels are my drafts, NOT verified by the user. Damage `size_sqft` is blank (no tape measure), so size accuracy is unmeasured. The 15 newest rows (Samsung/Lenovo/Joyo/pillow/damage) were labelled from the photos only.
+- Headline: make 88%, manufacture_date 100%, model 70%, serial 14% (1/7) at conf 0.90-0.95, damage_type 67% (6/9), surface 64% (7/11). Serial misses are near-miss characters (5/S, 0/D), always flagged `needs_review`.
+- Invented text on 3 of 11 frames with no legible plate, including a blurred IdeaPad sticker.
+- Quality gate vs my `usable` label: they disagree on 19 of 40 photos. 4 no-plate/negative frames pass the gate (it checks image quality, not content), and 15 photos I labelled usable are rejected (mostly `too_dark` luma<45 or blur<120 in low light, e.g. a pillow label read by the model at luma 54). The gate is conservative on low light. Not retuned in this pass: fixing it needs verified labels and a Kotlin/Python threshold sync.
+- Frames of other people's vehicle plates and a street scene with a person were excluded (brief rule). One duplicate upload dropped.
