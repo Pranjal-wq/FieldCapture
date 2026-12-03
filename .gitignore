@@ -16,3 +16,6 @@ data/external/
 data/aug/
 eval/*_aug.json
 eval/*_external.json
+jobs/*.json
+jobs/img/*
+!jobs/img/
