@@ -13,6 +13,6 @@ Setup before recording: emulator or phone running, backend up, `adb reverse` set
 | 3:20 | Kill backend -> capture -> queue 1 -> restart backend -> drains | Offline queue, nothing lost. |
 | 3:50 | PAUSE / RESUME / END WALK | Session lifecycle through the DAT. |
 | 4:10 | Open `samples/job-*.json`: line items priced by code, `needs_review` flags | The LLM extracts, code prices. |
-| 4:30 | Honest limits slide: reconnect not tested on real glasses, 40-photo eval, serial 14% | What I'd do next. |
+| 4:30 | Honest limits slide: reconnect not tested on real glasses, 40-photo eval, serial 14-43% (noisy) | What I'd do next. |
 
 Do not film people or unpermitted property; use only your own photos/objects.

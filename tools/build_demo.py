@@ -25,6 +25,6 @@ for k in ["d1", "d2", "d3", "d4"]:
         if lab in cap[k]: texts.append((a/SP, (b+2)/SP, cap[k][lab]))
     vf = f"setpts=PTS/{SP}," + ",".join(f"drawtext=fontfile='{FONT}':text='{esc(t)}':fontcolor=white:fontsize=22:box=1:boxcolor=0x000000@0.75:boxborderw=12:x=(w-text_w)/2:y=h-150:enable='between(t,{a:.2f},{b:.2f})'" for a, b, t in texts) + ",fps=30,format=yuv420p"
     out = f"C:/tmp/{k}_cap.mp4"; subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", f"C:/tmp/{k}.mp4", "-vf", vf, "-an", out], check=True); segs.append(out)
-segs.append(card("c_out", ["Honest limits", "Reconnect not tested on real glasses", "Glasses mic and voice error not measured", "40-photo eval, serial accuracy 14 percent", "Samples: samples/  Report: eval/REPORT.md"], 7))
+segs.append(card("c_out", ["Honest limits", "Reconnect not tested on real glasses", "Glasses mic and voice error not measured", "40-photo eval, serial 14 to 43 percent (noisy)", "Samples: samples/  Report: eval/REPORT.md"], 7))
 open("C:/tmp/list.txt", "w").write("".join(f"file '{s}'\n" for s in segs))
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", "C:/tmp/list.txt", "-c:v", "libx264", "-crf", "26", "-pix_fmt", "yuv420p", "demo/FieldCapture_demo_silent.mp4"], check=True)

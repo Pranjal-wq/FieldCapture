@@ -9,6 +9,7 @@ PROMPTS = {
  "nameplate": ('Read this appliance nameplate/label. Return ONLY JSON: {"make":{"value":str|null,"confidence":0-1},'
    '"model":{...},"serial":{...},"manufacture_date":{"value":"YYYY-MM" or "YYYY" or null,"confidence":0-1}}. '
    'Use null with confidence 0 for anything you cannot read. Never guess characters; if unsure lower confidence. '
+   'For the serial number, copy it character by character from the printed line and look twice at easily confused characters (5 vs S, 0 vs O vs D, 1 vs I, 8 vs B). '
    'Confidence = your probability the value is exactly right.'),
  "damage": ('Inspect this photo of possible water damage. Context from the tech: room="{room}", surface="{surface}". '
    'Return ONLY JSON: {{"room":{{"value":str,"confidence":0-1}},"surface":{{"value":"wall|ceiling|floor|cabinet|other","confidence":0-1}},'

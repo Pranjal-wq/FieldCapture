@@ -84,3 +84,6 @@ Labels owner-verified 2026-12-04 (no changes needed).
 
 ## Demo video (2026-12-04)
 Recorded with adb screenrecord on the emulator (tools/emu.py drives it via uiautomator; typed commands, no voice), 1.6x speed with captions, 4:10, silent. Shows: good plate saved, dark photo -> Too dark (not saved), sharp retake saved (retakes=1), damage + note, offline queue, pause/resume/end, Upload now. Finding while recording: the first Upload now after a backend restart failed once (stale connection), the second drained the queue; the Mock Device Kit only starts a session when Donned and Unfolded are both ON.
+
+## Serial experiment (2026-12-04)
+Tried bigger images (1600 px): serial 3/14 vs 3/14, no gain. Added a serial-copy sentence to the nameplate prompt and reran all 40 photos: serial 3/7 (was 1/7), make 94%, but damage_type fell 6/9 -> 3/9 although the damage prompt is unchanged. Same photo flips both ways, so the gain is noise. Reported as ranges (serial 14-43%, damage_type 33-67%) in README and eval/REPORT.md.
