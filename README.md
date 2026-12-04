@@ -58,6 +58,7 @@ Details and traps: `docs/RESEARCH_MEMO.md`, `STATUS.md`.
 ## Results so far (details: `eval/REPORT.md`, `STATUS.md`, `docs/RESEARCH_MEMO.md`)
 
 - Test photos (my own, 42 files, resized to 1600 px long side; backend downsizes to 1024 anyway): `data/raw/`, labels in `data/labels/labels.csv`.
+- Demo video (silent screen capture of the emulator walk with captions, 4:10; add voice-over): `demo/FieldCapture_demo_silent.mp4`. Its job record is `samples/job-20261204-113424.json` (capture 2 shows `retakes=1`).
 - Sample job records from emulator walks with my own photos: `samples/` (3 jobs; one shows "Too dark" -> retake -> saved).
 - Eval on **40 own photos** (still small): make 88% (15/17), date 100% (8), model 70% (7/10), **serial 14% (1/7) at conf ~0.9**, damage_type 67% (6/9), surface 64% (7/11); 3 of 11 no-plate frames got invented text. Quality gate is conservative in low light: it disagrees with my usable label on 19/40 (see `eval/REPORT.md`). Labels were checked by the owner against the physical items; size_sqft unmeasured.
 - Consequences built in: serial is always `needs_review`; an unreadable answer yields no priced item; an empty model answer is retried once.

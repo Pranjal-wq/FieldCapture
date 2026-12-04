@@ -81,3 +81,6 @@ Three scripted walks (typed commands, Mock Device Kit video + chosen still = own
 Real phone, earlier session: one real-ASR result recorded ("capture naeplate", fixed by 1-2 edit tolerance). Added `voiceTolerantOfAsrVariants` unit test: plurals/tense/spacing/case variants accepted, look-alike noise ("picture nameplate", "capture the plate", bare "damage") rejected; JVM tests pass. These variants are simulated, not measured. A real error rate still needs ~30 spoken commands on a phone (not done; no phone available now).
 
 Labels owner-verified 2026-12-04 (no changes needed).
+
+## Demo video (2026-12-04)
+Recorded with adb screenrecord on the emulator (tools/emu.py drives it via uiautomator; typed commands, no voice), 1.6x speed with captions, 4:10, silent. Shows: good plate saved, dark photo -> Too dark (not saved), sharp retake saved (retakes=1), damage + note, offline queue, pause/resume/end, Upload now. Finding while recording: the first Upload now after a backend restart failed once (stale connection), the second drained the queue; the Mock Device Kit only starts a session when Donned and Unfolded are both ON.
