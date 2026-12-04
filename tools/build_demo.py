@@ -17,7 +17,7 @@ def card(name, lines, secs):
     f = f"C:/tmp/{name}.mp4"
     vf = ",".join(f"drawtext=fontfile='{FONT}':text='{esc(l)}':fontcolor=white:fontsize={30 if i == 0 else 22}:x=(w-text_w)/2:y={380+i*64}" for i, l in enumerate(lines))
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", f"color=c=0x101418:s=540x1200:d={secs}:r=30", "-vf", vf, "-pix_fmt", "yuv420p", f], check=True); return f
-segs = [card("c_in", ["FieldCapture demo", "Hands-free field capture, Meta DAT", "Emulator + Mock Device Kit, own photos", "Silent cut - add voice-over"], 5)]
+segs = [card("c_in", ["FieldCapture demo", "Hands-free field capture, Meta DAT", "Emulator + Mock Device Kit, own photos", "Commands typed - emulator has no mic"], 5)]
 for k in ["d1", "d2", "d3", "d4"]:
     evs = ev[k]["events"]; texts = []
     for i in range(0, len(evs), 2):
